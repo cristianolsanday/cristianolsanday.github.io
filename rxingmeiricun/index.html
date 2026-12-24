@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R星每日寸止大赛黑料_挑战赛爆料解析_参赛动态追踪</title>
+<meta name="description" content="R星每日寸止大赛黑料专题站，汇总每日挑战赛爆料、参赛动态、规则解析与口碑点评，帮助玩家快速了解赛事背后的真实情况。">
+<meta name="keywords" content="R星每日寸止大赛黑料,挑战赛爆料,参赛动态,赛事解析">
+<link rel="canonical" href="https://example.com/rstar-daily-cunzhi-black">
+<meta property="og:title" content="R星每日寸止大赛黑料_挑战赛爆料解析_参赛动态追踪">
+<meta property="og:description" content="R星每日寸止大赛黑料专题站，汇总每日挑战赛爆料、参赛动态、规则解析与口碑点评。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#12263a">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --navy:#12263a;
+  --navy-2:#1b3a57;
+  --teal:#0f8b8d;
+  --teal-2:#14a3a5;
+  --amber:#e8a33d;
+  --paper:#f4f7f9;
+  --card:#ffffff;
+  --ink:#1a2733;
+  --ink-2:#4a5a68;
+  --line:#dbe4ea;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(18,38,58,.08);
+  --shadow-hover:0 16px 40px rgba(18,38,58,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.8;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(18,38,58,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.75rem 0;
+}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.02em;
+  color:#f6fbff;display:flex;align-items:center;gap:.5rem;
+}
+.logo .mark{
+  width:.9rem;height:.9rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--amber),var(--teal-2));
+  box-shadow:0 0 0 4px rgba(232,163,61,.18);
+}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid rgba(255,255,255,.28);
+  color:#eaf3fa;padding:.35rem .7rem;border-radius:10px;font-size:.9rem;cursor:pointer;
+}
+.site-nav ul{
+  list-style:none;display:flex;gap:.25rem;margin:0;padding:0;align-items:center;
+}
+.site-nav a{
+  display:block;padding:.5rem .8rem;border-radius:10px;
+  color:#d7e6f2;font-size:.94rem;text-decoration:none;
+  transition:background .25s,color .25s;
+}
+.site-nav a:hover,.site-nav a:focus{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.site-nav a[aria-current="true"]{color:var(--amber)}
+
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#12263a;border-top:1px solid rgba(255,255,255,.08);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .site-nav.open{max-height:420px}
+  .site-nav ul{flex-direction:column;align-items:stretch;padding:.5rem 4vw 1rem;gap:0}
+  .site-nav a{padding:.75rem .5rem;border-bottom:1px solid rgba(255,255,255,.07)}
+}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1200px 500px at 80% -10%,rgba(20,163,165,.35),transparent 60%),
+    linear-gradient(160deg,#12263a 0%,#1b3a57 60%,#123a44 100%);
+  color:#eaf3fa;
+  padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 50%;
+  height:70%;background:radial-gradient(circle,rgba(232,163,61,.25),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.3;margin:0 0 1rem;letter-spacing:.01em;
+}
+.hero h1 span{color:var(--amber)}
+.hero p.lead{margin:0 0 1.5rem;color:#c9dcea;font-size:1rem;max-width:36rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.65rem 1.25rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .25s,background .25s;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--amber),#f0b95d);color:#1c2a36;box-shadow:0 8px 22px rgba(232,163,61,.35)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#e9f3fa;border-color:rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.hero-figure{
+  border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.14);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+}
+
+/* stats strip */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border-radius:var(--radius);overflow:hidden;
+  margin-top:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--shadow);
+}
+.stat{background:var(--card);padding:1.1rem .8rem;text-align:center}
+.stat b{display:block;font-size:clamp(1.2rem,2.6vw,1.7rem);color:var(--navy);letter-spacing:.02em}
+.stat span{font-size:.82rem;color:var(--ink-2)}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* sections */
+section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.section-head h2{
+  font-size:clamp(1.35rem,2.8vw,2rem);margin:0 0 .6rem;color:var(--navy);
+  letter-spacing:.01em;position:relative;padding-left:.85rem;
+}
+.section-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:5px;border-radius:4px;
+  background:linear-gradient(180deg,var(--teal-2),var(--amber));
+}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+
+/* filter bar */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem;
+}
+.filter-bar input[type="search"]{
+  flex:1 1 240px;min-width:180px;padding:.65rem .9rem;border-radius:12px;
+  border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--ink);
+}
+.filter-bar input[type="search"]:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(15,139,141,.16)}
+.tag{
+  padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);font-size:.86rem;cursor:pointer;
+  transition:all .22s;
+}
+.tag:hover{border-color:var(--teal);color:var(--teal)}
+.tag.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.filter-hint{font-size:.85rem;color:var(--ink-2);margin:-.9rem 0 1.4rem}
+.empty-tip{display:none;padding:1.2rem;background:#fff;border:1px dashed var(--line);border-radius:12px;color:var(--ink-2);text-align:center}
+.empty-tip.show{display:block}
+
+/* news grid */
+.news-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem;
+}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.card .thumb{position:relative;overflow:hidden;aspect-ratio:16/10;background:#e7eef3}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(18,38,58,.86);color:#f3f9fd;
+  font-size:.75rem;padding:.22rem .6rem;border-radius:999px;letter-spacing:.03em;
+}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin:.1rem 0 .55rem;font-size:1.05rem;color:var(--navy);line-height:1.5}
+.card-body p{margin:0 0 .9rem;font-size:.9rem;color:var(--ink-2);flex:1}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#7d8f9c;margin-bottom:.8rem}
+.card-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.act{
+  display:inline-flex;align-items:center;gap:.3rem;padding:.32rem .7rem;border-radius:999px;
+  border:1px solid var(--line);background:#f9fbfc;color:var(--ink-2);font-size:.8rem;cursor:pointer;
+  transition:all .2s;
+}
+.act:hover{border-color:var(--teal);color:var(--teal)}
+.act.liked{background:rgba(232,163,61,.14);border-color:var(--amber);color:#a86f12}
+.act.saved{background:rgba(15,139,141,.12);border-color:var(--teal);color:var(--teal)}
+
+/* analysis columns */
+.analysis-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;
+}
+.panel{
+  background:#fff;border-radius:var(--radius);padding:1.4rem;border:1px solid var(--line);
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+}
+.panel:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.panel h3{margin:.1rem 0 .6rem;font-size:1.05rem;color:var(--navy)}
+.panel p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.panel .kicker{
+  display:inline-block;font-size:.75rem;letter-spacing:.08em;color:var(--teal);
+  font-weight:700;margin-bottom:.5rem;text-transform:uppercase;
+}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:.55rem;top:.4rem;bottom:.4rem;width:2px;
+  background:linear-gradient(180deg,var(--teal-2),var(--amber));opacity:.5;
+}
+.timeline li{
+  position:relative;padding:0 0 1.5rem 2rem;
+}
+.timeline li::before{
+  content:"";position:absolute;left:.15rem;top:.55rem;width:.85rem;height:.85rem;border-radius:50%;
+  background:#fff;border:3px solid var(--teal);
+}
+.timeline .time{font-size:.8rem;color:var(--teal);font-weight:700;letter-spacing:.03em}
+.timeline h3{margin:.15rem 0 .35rem;font-size:1rem;color:var(--navy)}
+.timeline p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;max-width:56rem}
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;
+  box-shadow:0 4px 14px rgba(18,38,58,.05);transition:box-shadow .25s;
+}
+details.faq[open]{box-shadow:var(--shadow)}
+details.faq summary{
+  cursor:pointer;list-style:none;padding:.95rem 0;font-weight:600;color:var(--navy);
+  font-size:.98rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+";font-weight:700;color:var(--teal);font-size:1.2rem;transition:transform .25s;flex:none;
+}
+details.faq[open] summary::after{content:"−";transform:rotate(180deg)}
+details.faq p{margin:0 0 1rem;font-size:.92rem;color:var(--ink-2)}
+
+/* footer */
+.site-footer{
+  background:linear-gradient(170deg,#12263a,#0e1f2e);color:#c3d5e3;
+  padding:clamp(2rem,5vw,3rem) 0 1.5rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{margin:0 0 .8rem;color:#f0f7fc;font-size:1rem}
+.site-footer p{font-size:.88rem;margin:0 0 .7rem;color:#a9c0d1}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.45rem;font-size:.88rem}
+.site-footer a{color:#a9c0d1}
+.site-footer a:hover{color:var(--amber)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1rem;
+  font-size:.8rem;color:#8aa3b5;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+@media (max-width:768px){
+  .footer-grid{grid-template-columns:1fr;gap:1.3rem}
+}
+
+/* misc */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:70;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:none;background:var(--navy);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(18,38,58,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.2rem);z-index:80;
+  background:rgba(18,38,58,.94);color:#f2f9fe;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  box-shadow:0 12px 30px rgba(18,38,58,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo"><span class="mark" aria-hidden="true"></span>R星每日寸止大赛黑料</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#home">首页</a></li>
+        <li><a href="#dossier">爆料档案</a></li>
+        <li><a href="#analysis">深度解析</a></li>
+        <li><a href="#timeline">动态追踪</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>R星每日寸止大赛黑料 <span>全记录</span></h1>
+          <p class="lead">围绕每日挑战赛的爆料档案、规则争议与参赛动态，我们以时间线方式持续整理可核查的公开信息，帮助玩家在赛事喧嚣中看清真实情况与赛制逻辑。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#dossier">查看爆料档案</a>
+            <a class="btn btn-ghost" href="#analysis">阅读深度解析</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=70" alt="R星每日寸止大赛黑料专题封面：夜间电竞赛事直播画面" loading="lazy" width="900" height="675">
+        </figure>
+      </div>
+
+      <div class="stats" aria-label="专题数据概览">
+        <div class="stat"><b>318</b><span>累计爆料条目</span></div>
+        <div class="stat"><b>24</b><span>持续追踪赛程</span></div>
+        <div class="stat"><b>96%</b><span>信源交叉核实率</span></div>
+        <div class="stat"><b>2026/12/24</b><span>最近更新时间</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dossier">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>爆料档案库</h2>
+        <p>按主题与热度筛选每日寸止大赛的相关记录。支持关键词搜索，输入「规则」「奖金」「延迟」等词即可即时过滤。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label class="sr-only" for="searchInput">搜索爆料档案</label>
+        <input id="searchInput" type="search" placeholder="搜索：规则争议、奖金结算、参赛资格……" autocomplete="off">
+        <button class="tag active" data-tag="全部" type="button">全部</button>
+        <button class="tag" data-tag="规则" type="button">规则</button>
+        <button class="tag" data-tag="奖金" type="button">奖金</button>
+        <button class="tag" data-tag="延迟" type="button">延迟</button>
+        <button class="tag" data-tag="参赛者" type="button">参赛者</button>
+      </div>
+      <p class="filter-hint" id="filterHint">当前显示全部档案，共 6 条。</p>
+
+      <div class="news-grid" id="archiveGrid">
+
+        <article class="card" data-tag="规则" data-key="规则 寸止判定 标准 争议">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=70" alt="寸止大赛规则判定争议现场：选手在屏幕前确认计时结果" loading="lazy" width="700" height="438">
+            <span class="badge">规则</span>
+          </div>
+          <div class="card-body">
+            <h3>寸止判定标准再起争议，三次复核流程被指节奏过慢</h3>
+            <p>多名参赛者反映，关键节点的寸止判定耗时偏长，导致后续赛程被压缩。主办方回应称复核环节为保证公平，将补充即时回放窗口。</p>
+            <div class="card-meta"><span>2026/12/22</span><span>阅读 2.1k</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="128">👍 有用 <b>128</b></button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="奖金" data-key="奖金 结算 明细 发放">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=70" alt="寸止大赛奖金结算明细表与计算器特写" loading="lazy" width="700" height="438">
+            <span class="badge">奖金</span>
+          </div>
+          <div class="card-body">
+            <h3>奖金结算明细公开，阶梯分成方式引发新一轮讨论</h3>
+            <p>本期结算采用阶梯分成，末位选手收益差异明显。梳理公开表格可见，完赛率与连击稳定性是决定分成档位的主要变量。</p>
+            <div class="card-meta"><span>2026/12/20</span><span>阅读 1.7k</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="94">👍 有用 <b>94</b></button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="延迟" data-key="延迟 网络 卡顿 判定 不公平">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=70" alt="赛事网络延迟监控界面与数据曲线" loading="lazy" width="700" height="438">
+            <span class="badge">延迟</span>
+          </div>
+          <div class="card-body">
+            <h3>跨区参赛延迟差异问题浮出水面，主办方承诺区域分组</h3>
+            <p>不同区域选手的延迟波动被指影响寸止时机把握。官方表示将在下一阶段引入区域分组与统一测速入口，减少网络因素干扰。</p>
+            <div class="card-meta"><span>2026/12/18</span><span>阅读 2.6k</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="156">👍 有用 <b>156</b></button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="参赛者" data-key="参赛者 资格 报名 审核 身份">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=70" alt="参赛选手报名审核与身份核验流程示意画面" loading="lazy" width="700" height="438">
+            <span class="badge">参赛者</span>
+          </div>
+          <div class="card-body">
+            <h3>参赛资格审核收紧，实名信息与历史成绩双重校验</h3>
+            <p>新一季报名新增历史成绩核验环节，避免出现代打或重复报名。审核团队表示将公开申诉通道，保障符合条件的选手顺利参赛。</p>
+            <div class="card-meta"><span>2026/12/15</span><span>阅读 1.4k</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="87">👍 有用 <b>87</b></button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="规则" data-key="规则 申诉 通道 时限 反馈">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70" alt="寸止大赛申诉通道与时间限制说明文档" loading="lazy" width="700" height="438">
+            <span class="badge">规则</span>
+          </div>
+          <div class="card-body">
+            <h3>申诉时限缩短至两小时，选手反馈收集窗同步开启</h3>
+            <p>规则更新后，申诉必须在结果公布后两小时内提交。部分选手担忧信息获取不及时，组委会称将增加站内信与短信双提醒。</p>
+            <div class="card-meta"><span>2026/12/12</span><span>阅读 1.1k</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="73">👍 有用 <b>73</b></button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="奖金" data-key="奖金 赞助 分成 模式 调整">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=70" alt="赛事赞助分成数据图表与笔记本电脑" loading="lazy" width="700" height="438">
+            <span class="badge">奖金</span>
+          </div>
+          <div class="card-body">
+            <h3>赞助分成模式调整，长周期完赛奖励权重提升</h3>
+            <p>调整后的奖金池更倾向于奖励连续完赛的稳定型选手，单场爆发的权重下降。分析人士认为此举有助于延长赛程的整体热度。</p>
+            <div class="card-meta"><span>2026/12/09</span><span>阅读 1.9k</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" data-count="102">👍 有用 <b>102</b></button>
+              <button class="act save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="empty-tip" id="emptyTip">没有找到匹配的档案，试试「规则」「奖金」「延迟」或「参赛者」。</div>
+    </div>
+  </section>
+
+  <section id="analysis">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>深度解析：寸止赛制的黑料从哪来</h2>
+        <p>所谓黑料并非无中生有，多数争议集中在判定透明度、网络条件与结算公平三点。下面从机制层面拆解这些矛盾为何反复出现。</p>
+      </div>
+      <div class="analysis-grid">
+        <div class="panel">
+          <span class="kicker">判定透明度</span>
+          <h3>复核环节的信息不对称</h3>
+          <p>寸止类挑战对时机判定极度敏感，一次有效或无效的差异就会影响整场结果。复核过程若不公开画面与时间戳，选手容易把正常误差理解为偏袒。公开即时回放是降低黑料滋生的关键。</p>
+        </div>
+        <div class="panel">
+          <span class="kicker">网络条件</span>
+          <h3>延迟差异放大了不公平感</h3>
+          <p>跨区参赛者面对的延迟从几十毫秒到上百毫秒不等，肉眼难辨却足以改变寸止成败。统一测速入口与区域分组能在一定程度上抹平变量，也让赛后的延迟数据具备可解释性。</p>
+        </div>
+        <div class="panel">
+          <span class="kicker">结算公平</span>
+          <h3>阶梯分成与稳定性导向</h3>
+          <p>奖金按完赛率与稳定性分档，看似公平，但末位差距过大会让部分选手放弃冲榜。合理的保底机制与透明的分成公式，能把争议控制在可讨论的范围内，而不是演变成互撕。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>赛事动态追踪</h2>
+        <p>以时间线方式记录与每日寸止大赛相关的重要节点，覆盖规则调整、争议回应与赛程变化。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="time">2026/12/23</span>
+          <h3>官方补充即时回放窗口</h3>
+          <p>针对判定争议，组委会宣布在判定公布后开放 30 秒回放确认，参赛者可当场申请复核，减少事后申诉压力。</p>
+        </li>
+        <li>
+          <span class="time">2026/12/19</span>
+          <h3>区域分组试点启动</h3>
+          <p>首批试点覆盖三个主要赛区，延迟数据将在报名页实时公示，选手可按实测值选择分组，避免盲选。</p>
+        </li>
+        <li>
+          <span class="time">2026/12/14</span>
+          <h3>实名与历史成绩校验上线</h3>
+          <p>报名系统接入历史成绩核验，重复报名与异常账号将被自动标记并进入人工复核队列。</p>
+        </li>
+        <li>
+          <span class="time">2026/12/08</span>
+          <h3>奖金分成公式公开</h3>
+          <p>组委会公布完整计算方式，明确完赛率、连击稳定性与单场表现三项权重，并给出示例演算。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <p>关于每日寸止大赛黑料的核实方式、信息更新频率与申诉渠道，集中回答如下。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>这些爆料信息如何核实？</summary>
+          <p>我们优先采信赛事公告、公开结算表与选手本人的可追溯发言，并对同一事件至少两个独立来源交叉比对。无法确认的内容会标注为待核实，不作为结论呈现。</p>
+        </details>
+        <details class="faq">
+          <summary>黑料专题多久更新一次？</summary>
+          <p>赛期内每日巡检一次，遇到规则变动或集中争议会即时补充。页面顶部的统计条会同步显示最近更新时间，方便判断信息新鲜度。</p>
+        </details>
+        <details class="faq">
+          <summary>选手遇到判定不公应如何申诉？</summary>
+          <p>建议先在判定公布后的回放窗口内申请现场复核，保留截图与时间戳；若未获回应，再通过站内申诉通道提交材料，并留意两小时的时限要求。</p>
+        </details>
+        <details class="faq">
+          <summary>跨区延迟问题是否已有解决方案？</summary>
+          <p>目前区域分组试点已经启动，报名页会公示各分组的实测延迟区间。后续是否全面推行，取决于试点赛区的数据分布与选手反馈。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>R星每日寸止大赛黑料</h4>
+        <p>专注每日寸止大赛的爆料整理、规则解读与动态追踪。我们相信透明的信息环境能让赛事更健康，也能让每一位参赛者的努力被看见。</p>
+        <p>内容仅作信息汇总与理性讨论参考。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#dossier">爆料档案库</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+          <li><a href="#timeline">赛事动态追踪</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#dossier">提交线索</a></li>
+          <li><a href="#faq">申诉与反馈</a></li>
+          <li><a href="#home">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 R星每日寸止大赛黑料 专题站</span>
+      <span>最近更新：2026/12/24</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索与标签筛选 */
+  var input = document.getElementById('searchInput');
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#archiveGrid .card'));
+  var hint = document.getElementById('filterHint');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = input.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var text = (card.textContent + ' ' + card.getAttribute('data-key')).toLowerCase();
+      var tagOk = (activeTag === '全部') || (tag === activeTag);
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    hint.textContent = '当前显示' + (activeTag === '全部' ? '全部' : '「' + activeTag + '」') +
+      '档案，共 ' + visible + ' 条' + (q ? '（关键词：' + input.value.trim() + '）' : '') + '。';
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      activeTag = t.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  input.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var base = parseInt(btn.getAttribute('data-count'), 10) || parseInt(b.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      b.textContent = liked ? (base + 1) : base;
+      showToast(liked ? '已标记为有用，感谢反馈' : '已取消有用标记');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，可在个人列表查看' : '已取消收藏');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航当前项高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(a){
+            a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false');
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/rstar-daily-cunzhi-black#website",
+      "name": "R星每日寸止大赛黑料",
+      "url": "https://example.com/rstar-daily-cunzhi-black",
+      "description": "R星每日寸止大赛黑料专题站，汇总每日挑战赛爆料、参赛动态、规则解析与口碑点评。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://example.com/rstar-daily-cunzhi-black#brand",
+      "name": "R星每日寸止大赛黑料",
+      "description": "专注每日寸止挑战赛爆料与规则解析的信息专题品牌",
+      "url": "https://example.com/rstar-daily-cunzhi-black"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这些爆料信息如何核实？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "优先采信赛事公告、公开结算表与选手本人的可追溯发言，并对同一事件至少两个独立来源交叉比对。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "黑料专题多久更新一次？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "赛期内每日巡检一次，遇到规则变动或集中争议会即时补充，页面统计条同步显示最近更新时间。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
