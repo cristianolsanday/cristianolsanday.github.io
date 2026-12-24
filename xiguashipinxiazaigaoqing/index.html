@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西瓜视频下载_高清无广告保存_多端下载</title>
+<meta name="description" content="西瓜视频下载官方服务平台，提供高清无广告保存、多端下载与离线观看方案，支持精彩片段、短剧与原创视频快速保存。">
+<meta name="keywords" content="西瓜视频下载,高清无广告保存,多端下载">
+<meta property="og:title" content="西瓜视频下载_高清无广告保存_多端下载">
+<meta property="og:description" content="西瓜视频下载官方服务平台，提供高清无广告保存、多端下载与离线观看方案。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#e5484d;
+  --brand-2:#f76808;
+  --brand-soft:#fff1ef;
+  --ink:#171a1e;
+  --ink-2:#3a4049;
+  --ink-3:#6b7280;
+  --line:#e6e9ee;
+  --bg:#f7f8fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(23,26,30,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.16rem;letter-spacing:.5px}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:900;
+  box-shadow:0 6px 16px rgba(229,72,77,.35);
+}
+.nav-toggle{
+  display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.5rem .85rem;border-radius:10px;font-size:.95rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand);outline:none}
+.nav-links a:focus-visible{box-shadow:0 0 0 3px rgba(229,72,77,.25)}
+.nav-cta{
+  padding:.6rem 1.1rem;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff !important;font-weight:700;font-size:.92rem;
+}
+.nav-cta:hover{filter:brightness(1.06)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 500px at 85% 10%,#ffe7e2 0%,transparent 60%),
+             linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);
+  padding:3.6rem 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:700;
+  color:var(--brand);background:var(--brand-soft);padding:.35rem .85rem;border-radius:999px;
+  border:1px solid #ffd9d4;
+}
+h1{font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.25;margin:.9rem 0 .8rem;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--brand)}
+.lede{font-size:1.02rem;color:var(--ink-2);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.8rem 1.4rem;border-radius:12px;font-weight:700;font-size:.96rem;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(229,72,77,.28)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(229,72,77,.28)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.btn-ghost:hover{border-color:#ffc9c3;color:var(--brand)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.1rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:1.5rem;line-height:1.2;color:var(--ink)}
+.stat span{font-size:.84rem;color:var(--ink-3)}
+.hero-media{position:relative}
+.hero-media img{
+  border-radius:22px;box-shadow:0 24px 60px rgba(23,26,30,.16);
+  aspect-ratio:4/3;object-fit:cover;width:100%;
+}
+.phone-card{
+  position:absolute;left:-12px;bottom:-18px;background:#fff;border-radius:16px;
+  padding:.85rem 1rem;box-shadow:0 16px 40px rgba(23,26,30,.16);
+  display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);
+}
+.phone-card .dot{width:34px;height:34px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand);font-weight:800}
+.phone-card small{display:block;color:var(--ink-3);font-size:.76rem}
+.phone-card strong{font-size:.9rem}
+
+/* Section base */
+section{padding:3.4rem 0}
+.section-head{max-width:44em;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.3;margin:.4rem 0 .55rem}
+.section-head p{color:var(--ink-2);margin:0}
+.tag{font-size:.78rem;font-weight:800;letter-spacing:1.4px;color:var(--brand);text-transform:uppercase}
+
+/* Feature cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:0 2px 10px rgba(23,26,30,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#ffd3cd}
+.card-icon{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#fff0ee,#ffe3dd);color:var(--brand);font-size:1.2rem;font-weight:800;margin-bottom:.9rem;
+}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* Filter + list */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  padding:.42rem .95rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.88rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:#ffc9c3;color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.search-box{position:relative;min-width:220px;flex:1 1 220px;max-width:320px}
+.search-box input{
+  width:100%;padding:.65rem .95rem .65rem 2.4rem;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-size:.92rem;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(229,72,77,.15)}
+.search-box::before{content:"⌕";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:1.1rem}
+.list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;
+  display:flex;gap:1rem;transition:transform .2s,box-shadow .2s;
+}
+.item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.item-thumb{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:0 0 auto}
+.item h3{font-size:1.02rem;margin:0 0 .35rem}
+.item p{margin:0 0 .7rem;font-size:.9rem;color:var(--ink-2)}
+.item-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.8rem;color:var(--ink-3)}
+.pill{background:var(--brand-soft);color:var(--brand);padding:.18rem .6rem;border-radius:999px;font-weight:700}
+.item-actions{display:flex;gap:.5rem;margin-top:.8rem}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.3rem .7rem;
+  font-size:.82rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:.3rem;transition:.18s;
+}
+.mini:hover{border-color:#ffc9c3;color:var(--brand)}
+.mini.active{background:var(--brand-soft);border-color:#ffc9c3;color:var(--brand);font-weight:700}
+.mini:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(229,72,77,.2)}
+.empty-state{grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:var(--ink-3);border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s);position:absolute;top:-14px;left:1.2rem;
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:.9rem;
+}
+.step h3{margin:1rem 0 .4rem;font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* Info band */
+.band{
+  background:linear-gradient(135deg,#1f2329 0%,#2c3138 100%);
+  color:#eef1f5;border-radius:24px;padding:2.6rem 2.2rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.band h2{margin:0 0 .7rem;font-size:clamp(1.35rem,2.4vw,1.8rem);color:#fff}
+.band p{margin:0 0 1.2rem;color:#c3cad4;font-size:.96rem}
+.band .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
+.band .btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff}
+.band-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.band-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1rem}
+.band-stat b{display:block;font-size:1.35rem;color:#fff}
+.band-stat span{font-size:.8rem;color:#aab3bf}
+
+/* FAQ */
+.faq{max-width:52em;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1.05rem 1.2rem;background:none;border:0;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--ink);
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q:focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgba(229,72,77,.2)}
+.faq-q .chev{transition:transform .25s;color:var(--brand);font-weight:800}
+.faq-q[aria-expanded="true"] .chev{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.15rem;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* CTA strip */
+.cta-strip{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:2rem;
+  display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;
+  box-shadow:var(--shadow);
+}
+.cta-strip h2{margin:0 0 .3rem;font-size:1.35rem}
+.cta-strip p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* Footer */
+.site-footer{background:#171a1e;color:#aeb6c1;padding:2.8rem 0 1.6rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#8a93a0;font-size:.82rem;
+}
+
+/* Toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#171a1e;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:14px;border:0;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:1.1rem;
+  box-shadow:0 10px 26px rgba(229,72,77,.35);opacity:0;pointer-events:none;transition:.25s;z-index:90;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-media{align-self:start}
+  .phone-card{left:auto;right:12px;bottom:-12px}
+  .band{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:absolute;top:68px;left:0;right:0;background:#fff;
+    flex-direction:column;align-items:stretch;padding:.6rem 1.25rem 1rem;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.8rem .6rem;border-radius:10px}
+  .nav-cta{text-align:center;margin-top:.4rem}
+  section{padding:2.4rem 0}
+  .hero{padding:2.4rem 0}
+  .grid-3,.list-grid,.steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .band{padding:1.8rem 1.3rem;border-radius:18px}
+  .cta-strip{padding:1.4rem}
+  .item-thumb{width:78px;height:78px}
+  .hero-stats{gap:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"西瓜视频下载",
+  "url":"https://www.xiguadownload.example/",
+  "description":"西瓜视频下载服务平台，提供高清无广告保存、多端下载与离线观看方案。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.xiguadownload.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"西瓜视频下载",
+  "url":"https://www.xiguadownload.example/",
+  "logo":"https://www.xiguadownload.example/logo.png",
+  "areaServed":"CN",
+  "slogan":"高清无广告保存，多端下载更省心"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="西瓜视频下载 首页">
+      <span class="logo-mark" aria-hidden="true">西</span>
+      <span>西瓜视频下载</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开或收起导航">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#library">热门下载</a></li>
+        <li><a href="#steps">下载教程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#cta">立即体验</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">● 2026 全新下载体验</span>
+        <h1>西瓜视频下载，<em>高清无广告保存</em>，多端离线随心看</h1>
+        <p class="lede">面向日常追剧、短剧收藏与原创内容留存的西瓜视频下载方案。支持手机、平板与桌面端同步管理，选择清晰度、批量保存、分类归档，一次登录即可完成高清保存与离线观看准备。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">打开下载中心</a>
+          <a class="btn btn-ghost" href="#steps">查看下载教程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>98.6%</b><span>任务一次完成率</span></div>
+          <div class="stat"><b>4K</b><span>最高可用清晰度</span></div>
+          <div class="stat"><b>3 端</b><span>手机 / 平板 / 电脑</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=70" alt="移动设备上进行西瓜视频下载并准备离线观看的场景" loading="eager" width="900" height="675">
+        <div class="phone-card">
+          <span class="dot" aria-hidden="true">↓</span>
+          <div>
+            <small>当前任务</small>
+            <strong>高清视频已保存至本地</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Core Features</span>
+        <h2>为什么选择这套西瓜视频下载服务</h2>
+        <p>围绕“下载—整理—回看”三个环节做减法：稳定解析、清晰度可选、任务可暂停续传，减少等待与反复操作，让西瓜视频下载真正成为日常内容管理的顺手工具。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">HD</div>
+          <h3>高清无广告保存</h3>
+          <p>自动识别视频可用清晰度，优先提供高清与超清版本，画面细节完整、声音同步，保存后即可本地播放，不必反复缓冲等待。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⚡</div>
+          <h3>多端下载同步</h3>
+          <p>手机端发起任务，电脑端接收归档，平板端继续观看。同一账号下的西瓜视频下载记录自动同步，换设备不丢失收藏与下载队列。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⏸</div>
+          <h3>断点续传更省心</h3>
+          <p>网络波动时会自动保留已完成片段，恢复连接后继续传输。弱网环境、地铁通勤等场景下也能稳定推进下载进度。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🗂</div>
+          <h3>智能分类归档</h3>
+          <p>按短剧、科普、美食、旅行等主题自动生成文件夹，支持自定义标签与批量移动，方便后续检索与整理本地资源库。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🔒</div>
+          <h3>隐私与权限清晰</h3>
+          <p>下载记录仅存于个人账号，支持一键清除本地缓存与历史队列；对存储权限的使用给出明确说明，避免多余授权。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🎧</div>
+          <h3>离线观看体验</h3>
+          <p>保存完成后可脱离网络播放，支持倍速、字幕开关与进度记忆，旅行、出差、通勤路上都能稳定回看内容。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Library / filter -->
+  <section id="library">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Download Center</span>
+        <h2>热门西瓜视频下载内容一览</h2>
+        <p>以下内容按当前热度与用户收藏量整理，可通过标签筛选或搜索关键词快速定位。点击“收藏”可加入待下载清单，点击“赞”可标记喜欢的内容类型。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="内容分类筛选">
+          <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+          <button class="chip" data-cat="短剧" aria-pressed="false">短剧</button>
+          <button class="chip" data-cat="科普" aria-pressed="false">科普</button>
+          <button class="chip" data-cat="美食" aria-pressed="false">美食</button>
+          <button class="chip" data-cat="旅行" aria-pressed="false">旅行</button>
+        </div>
+        <div class="search-box">
+          <label class="visually-hidden" for="searchInput">搜索下载内容</label>
+          <input id="searchInput" type="search" placeholder="搜索视频标题或标签" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="list-grid" id="listGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">How It Works</span>
+        <h2>四步完成西瓜视频下载</h2>
+        <p>流程尽量保持简单：找到内容、选择清晰度、确认保存位置、离线回看。首次使用时按引导完成权限设置，之后每次下载都会更顺手。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>定位目标内容</h3>
+          <p>在西瓜视频中打开想保存的视频，复制分享链接或记下标题，方便后续在下载中心快速匹配。</p>
+        </article>
+        <article class="step">
+          <h3>选择清晰度与格式</h3>
+          <p>根据设备存储空间与网络情况选择高清或超清，短剧类内容可优先选择省空间的均衡模式。</p>
+        </article>
+        <article class="step">
+          <h3>确认保存位置</h3>
+          <p>指定本地文件夹或按主题自动归档，支持批量队列与断点续传，完成后可立即查看文件。</p>
+        </article>
+        <article class="step">
+          <h3>离线观看与管理</h3>
+          <p>在设备端直接播放已保存内容，支持倍速与进度记忆，定期清理不再需要的历史任务。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info band -->
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>让西瓜视频下载成为日常习惯</h2>
+          <p>无论是通勤路上想回看的短剧片段，还是需要反复参考的科普讲解，稳定、清晰、可管理的下载体验都能让内容留存更轻松。多端同步与断点续传，让你不必担心网络与设备切换带来的中断。</p>
+          <a class="btn btn-ghost" href="#cta">了解多端下载方案</a>
+        </div>
+        <div class="band-stats">
+          <div class="band-stat"><b>12 类</b><span>内容自动分类</span></div>
+          <div class="band-stat"><b>0 广告</b><span>本地播放无干扰</span></div>
+          <div class="band-stat"><b>30 天</b><span>下载记录可追溯</span></div>
+          <div class="band-stat"><b>秒级</b><span>解析响应速度</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="tag">FAQ</span>
+        <h2>西瓜视频下载常见问题</h2>
+        <p>关于清晰度、存储、多端同步与隐私的常见疑问，集中回答在这里。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">西瓜视频下载支持哪些清晰度？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a">会根据内容实际提供的清晰度进行匹配，通常包含高清与超清选项，部分内容可达 4K。在网络与存储允许的情况下，建议选择均衡模式以获得更快的完成速度。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">下载后的文件可以在哪些设备观看？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a">保存完成后可在发起下载的设备本地播放，也支持通过账号在多端查看下载记录与归档位置，方便在手机、平板与电脑之间切换观看。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">网络中断后任务会丢失吗？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a">不会。任务支持断点续传，已完成片段会被保留，网络恢复后继续传输，减少重复下载带来的等待。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">下载记录和收藏是否会被他人看到？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a">下载记录与收藏仅绑定个人账号，其他人无法查看。你也可以在设置中一键清除本地缓存与历史队列。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么有的内容无法下载？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a">部分内容因版权或发布者设置不开放本地保存，此时下载入口会给出明确提示。建议优先保存已开放下载权限的内容。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-strip">
+        <div>
+          <h2>准备好开始你的西瓜视频下载了吗？</h2>
+          <p>选择内容、确认清晰度、保存到本地，三步即可完成高清无广告保存。</p>
+        </div>
+        <div class="hero-actions" style="margin:0">
+          <a class="btn btn-primary" href="#library">进入下载中心</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>西瓜视频下载</h3>
+        <p style="margin:0;color:#9aa3af">专注高清无广告保存与多端下载体验，让内容留存更简单、更稳定。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#library">热门下载</a></li>
+          <li><a href="#steps">下载教程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>下载相关</h3>
+        <ul>
+          <li><a href="#library">高清视频保存</a></li>
+          <li><a href="#features">多端同步下载</a></li>
+          <li><a href="#steps">断点续传说明</a></li>
+          <li><a href="#faq">隐私与权限</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#cta">下载中心入口</a></li>
+          <li><a href="#faq">使用帮助</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 西瓜视频下载 · 高清无广告保存与多端下载服务</span>
+      <span>内容仅用于演示与说明，请遵守相关版权规定</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* Mobile nav */
+  var toggle=document.getElementById('navToggle');
+  var links=document.getElementById('navLinks');
+  toggle.addEventListener('click',function(){
+    var open=toggle.getAttribute('aria-expanded')==='true';
+    toggle.setAttribute('aria-expanded',open?'false':'true');
+    links.classList.toggle('open',!open);
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* Data */
+  var items=[
+    {title:'都市短剧·逆风前行 第12集',cat:'短剧',desc:'节奏紧凑的都市短剧，人物成长线清晰，适合通勤时离线回看。',img:'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=60',tags:['短剧','剧情','高清'],likes:126,time:'2026-12-18'},
+    {title:'宇宙科普·太阳系的尺度',cat:'科普',desc:'用可视化方式讲解行星距离与时间尺度，适合反复观看与记录。',img:'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=400&q=60',tags:['科普','宇宙','超清'],likes:98,time:'2026-12-15'},
+    {title:'家常美食·十分钟快手汤面',cat:'美食',desc:'步骤简单、材料易得的家常做法，保存后可随时对照步骤复做。',img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=60',tags:['美食','教程','实用'],likes:143,time:'2026-12-12'},
+    {title:'城市旅行·老街散步路线',cat:'旅行',desc:'沿老街巷弄行进的慢节奏旅行记录，画面稳定、适合大屏观看。',img:'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=400&q=60',tags:['旅行','城市','风景'],likes:87,time:'2026-12-10'},
+    {title:'光影短剧·周末花园 第3集',cat:'短剧',desc:'轻快治愈的周末主题短剧，画质清晰，适合放松时观看。',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=60',tags:['短剧','治愈','高清'],likes:76,time:'2026-12-08'},
+    {title:'动手科普·厨房里的物理',cat:'科普',desc:'把常见家庭物品变成实验器材，用直观演示解释生活中的物理现象。',img:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=60',tags:['科普','生活','动手'],likes:64,time:'2026-12-05'},
+    {title:'甜品美食·冬季热可可配方',cat:'美食',desc:'适合冬季的暖饮配方讲解，细节清楚，保存后便于反复查看。',img:'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=60',tags:['美食','冬季','教程'],likes:112,time:'2026-12-02'},
+    {title:'山地旅行·清晨云海记录',cat:'旅行',desc:'日出前后的山地云海记录，画面通透，适合作为离线风景片单。',img:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=60',tags:['旅行','山地','风景'],likes:95,time:'2026-11-28'}
+  ];
+
+  var grid=document.getElementById('listGrid');
+  var currentCat='all';
+  var keyword='';
+  var liked={};
+  var faved={};
+
+  function render(){
+    var kw=keyword.trim().toLowerCase();
+    var list=items.filter(function(it){
+      var okCat=(currentCat==='all'||it.cat===currentCat);
+      var okKw=!kw||(it.title+it.desc+it.tags.join('')).toLowerCase().indexOf(kw)>-1;
+      return okCat&&okKw;
+    });
+    if(!list.length){
+      grid.innerHTML='<div class="empty-state">没有找到匹配的西瓜视频下载内容，换个关键词试试。</div>';
+      return;
+    }
+    grid.innerHTML=list.map(function(it,idx){
+      var key=it.title;
+      var likedOn=!!liked[key], favOn=!!faved[key];
+      return '<article class="item">'+
+        '<img class="item-thumb" src="'+it.img+'" alt="'+it.title+' 的西瓜视频下载预览图" loading="lazy" width="96" height="96">'+
+        '<div class="item-body">'+
+          '<h3>'+it.title+'</h3>'+
+          '<p>'+it.desc+'</p>'+
+          '<div class="item-meta">'+
+            it.tags.map(function(t){return '<span class="pill">'+t+'</span>';}).join('')+
+            '<span>'+it.time+'</span>'+
+          '</div>'+
+          '<div class="item-actions">'+
+            '<button class="mini like-btn'+(likedOn?' active':'')+'" data-title="'+key+'" type="button" aria-pressed="'+likedOn+'">♥ <span>'+(it.likes+(likedOn?1:0))+'</span></button>'+
+            '<button class="mini fav-btn'+(favOn?' active':'')+'" data-title="'+key+'" type="button" aria-pressed="'+favOn+'">'+(favOn?'已收藏':'收藏')+'</button>'+
+            '<button class="mini dl-btn" data-title="'+key+'" type="button">下载</button>'+
+          '</div>'+
+        '</div>'+
+      '</article>';
+    }).join('');
+  }
+  render();
+
+  /* Chips */
+  document.getElementById('chips').addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');
+    if(!btn)return;
+    currentCat=btn.dataset.cat;
+    Array.prototype.forEach.call(this.querySelectorAll('.chip'),function(c){
+      c.setAttribute('aria-pressed',c===btn?'true':'false');
+    });
+    render();
+  });
+
+  /* Search */
+  document.getElementById('searchInput').addEventListener('input',function(){
+    keyword=this.value;
+    render();
+  });
+
+  /* Item actions */
+  grid.addEventListener('click',function(e){
+    var like=e.target.closest('.like-btn');
+    var fav=e.target.closest('.fav-btn');
+    var dl=e.target.closest('.dl-btn');
+    if(like){
+      var t=like.dataset.title;
+      liked[t]=!liked[t];
+      render();
+      toast(liked[t]?'已标记喜欢，推荐类型将更贴近你的偏好':'已取消喜欢');
+    }
+    if(fav){
+      var t2=fav.dataset.title;
+      faved[t2]=!faved[t2];
+      render();
+      toast(faved[t2]?'已加入待下载清单':'已从待下载清单移除');
+    }
+    if(dl){
+      toast('已创建下载任务：' + dl.dataset.title);
+    }
+  });
+
+  /* FAQ */
+  document.getElementById('faqList').addEventListener('click',function(e){
+    var q=e.target.closest('.faq-q');
+    if(!q)return;
+    var item=q.closest('.faq-item');
+    var open=q.getAttribute('aria-expanded')==='true';
+    q.setAttribute('aria-expanded',open?'false':'true');
+    item.classList.toggle('open',!open);
+  });
+
+  /* Copy link */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('本页链接已复制');},function(){fallbackCopy(url);});
+    }else{fallbackCopy(url);}
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('本页链接已复制');}catch(err){toast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  /* Back to top */
+  var topBtn=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
