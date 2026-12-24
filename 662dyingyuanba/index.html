@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>662d影院_沉浸式观影空间_城市光影生活</title>
+<meta name="description" content="662d影院是专注沉浸式观影的品牌，提供巨幕激光放映、环绕声场、舒适座椅与会员礼遇，记录每一场好电影的光影时刻。">
+<meta name="keywords" content="662d影院,沉浸式观影,巨幕影院,激光放映,影院会员">
+<meta property="og:title" content="662d影院_沉浸式观影空间_城市光影生活">
+<meta property="og:description" content="662d影院：巨幕激光、环绕声场与舒适座席，陪你看好每一场电影。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131a2b'/%3E%3Cpath d='M18 20h28v24H18z' fill='none' stroke='%235ad0c9' stroke-width='4'/%3E%3Cpath d='M27 27l12 5-12 5z' fill='%23ff7a59'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#111827;
+  --ink-2:#1c2740;
+  --brand:#0f5f6c;
+  --brand-2:#12a3a3;
+  --accent:#ff7a59;
+  --gold:#f2b84b;
+  --paper:#f4f7fa;
+  --line:#dbe4ee;
+  --muted:#5b6a80;
+  --radius:16px;
+  --shadow:0 12px 32px rgba(17,24,39,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(17,24,39,.94);
+  backdrop-filter:blur(10px);
+  color:#eaf1f7;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.topbar .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
+.logo{font-size:1.25rem;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:.5rem}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand-2),var(--brand));display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:900}
+.logo span{color:var(--accent)}
+nav{margin-left:auto}
+.nav-list{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav-list a{padding:.55rem .8rem;border-radius:10px;font-size:.94rem;color:#d6e0ea;transition:.2s}
+.nav-list a:hover,.nav-list a:focus-visible{background:rgba(90,208,201,.16);color:#fff}
+.nav-toggle{display:none;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer}
+.cta-mini{background:linear-gradient(135deg,var(--accent),#ff9a63);color:#1b1300;font-weight:700;padding:.55rem 1rem;border-radius:999px;font-size:.9rem;transition:.2s}
+.cta-mini:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+/* 首屏 */
+header.hero{
+  position:relative;
+  color:#f2f7fb;
+  background:linear-gradient(120deg,#0b1422 0%,#123243 55%,#0e2a33 100%);
+  overflow:hidden;
+}
+header.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 300px at 80% 10%,rgba(90,208,201,.28),transparent 70%),
+             radial-gradient(500px 260px at 10% 90%,rgba(255,122,89,.22),transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:4.5rem 0 4rem}
+.tagline{display:inline-block;font-size:.82rem;letter-spacing:.18em;color:#7fe3d8;border:1px solid rgba(127,227,216,.4);padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+h1{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-lead{color:#c6d6e2;font-size:1.02rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.22s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#ffa06a);color:#20140a}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,122,89,.35)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#eaf1f7}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:1rem;backdrop-filter:blur(6px)}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+.hero-card figcaption{font-size:.85rem;color:#b9cad8;padding-top:.7rem}
+
+/* 数据条 */
+.stats{background:#0e1626;color:#dce6f0;border-top:1px solid rgba(255,255,255,.08)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.6rem 0}
+.stat{text-align:center}
+.stat b{display:block;font-size:1.5rem;color:#7fe3d8}
+.stat span{font-size:.85rem;color:#96a8bb}
+
+/* 通用 section */
+section{padding:3.6rem 0}
+.section-head{max-width:44em;margin-bottom:1.8rem}
+.eyebrow{font-size:.8rem;letter-spacing:.16em;color:var(--brand-2);font-weight:700;text-transform:uppercase}
+h2{font-size:clamp(1.5rem,2.6vw,2.05rem);font-weight:800;color:var(--ink)}
+.section-head p{color:var(--muted);margin:0}
+
+/* 影厅卡片 */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.88rem;cursor:pointer;color:var(--muted);transition:.2s}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 14px rgba(17,24,39,.05);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem 1.2rem 1.3rem}
+.card-body h3{font-size:1.1rem}
+.card-body p{font-size:.92rem;color:var(--muted);margin-bottom:.8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{font-size:.75rem;background:#eef5f8;color:var(--brand);border-radius:6px;padding:.18rem .55rem}
+.card-actions{display:flex;gap:.6rem;margin-top:.9rem;align-items:center}
+.like-btn,.fav-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;color:var(--muted);transition:.2s}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.on{background:#fff2ed;border-color:var(--accent);color:var(--accent);font-weight:700}
+.fav-btn.on{background:#eafaf6;border-color:var(--brand-2);color:var(--brand);font-weight:700}
+
+/* 资讯列表 */
+.news{display:grid;grid-template-columns:1.3fr 1fr;gap:1.6rem}
+.news-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.news-list li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-2);border-radius:12px;padding:.9rem 1.1rem;transition:.2s}
+.news-list li:hover{border-left-color:var(--accent);transform:translateX(4px)}
+.news-list time{font-size:.78rem;color:var(--brand-2);font-weight:700}
+.news-list h3{font-size:1rem;margin:.25rem 0 .3rem}
+.news-list p{font-size:.88rem;color:var(--muted);margin:0}
+.side-panel{background:linear-gradient(160deg,#12283a,#0d1c2b);color:#dce8f1;border-radius:var(--radius);padding:1.5rem}
+.side-panel h3{color:#fff}
+.side-panel ul{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.side-panel li{font-size:.9rem;color:#b6c8d7;padding-left:1.1rem;position:relative}
+.side-panel li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:56rem}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem}
+.faq summary{cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;position:relative;padding-right:2rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:.75rem;color:var(--brand-2);font-size:1.2rem;font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--muted);font-size:.93rem;margin:0 0 .9rem}
+
+/* 搜索 */
+.search-box{display:flex;gap:.6rem;margin-bottom:1.4rem;max-width:32rem}
+.search-box input{flex:1;padding:.75rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.95rem;background:#fff}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(18,163,163,.15)}
+.search-box button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.75rem 1.4rem;font-weight:700;cursor:pointer}
+.search-box button:hover{background:#0c4b55}
+#searchNote{font-size:.85rem;color:var(--muted);margin:-.8rem 0 1.2rem}
+.no-result{display:none;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:1.2rem;color:var(--muted);text-align:center}
+
+/* 页脚 */
+footer{background:#0b1220;color:#a9bbcb;padding:2.6rem 0 1.6rem;border-top:4px solid var(--brand-2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid h4{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.88rem}
+.foot-grid a:hover{color:#7fe3d8}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.09);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7d8fa1}
+
+/* 悬浮按钮 */
+.tools{position:fixed;right:1.1rem;bottom:1.1rem;display:grid;gap:.6rem;z-index:60}
+.tools button,.tools a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);cursor:pointer;font-size:1rem;display:grid;place-items:center;color:var(--brand);transition:.2s}
+.tools button:hover,.tools a:hover{background:var(--brand);color:#fff;transform:translateY(-3px)}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#111827;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0}
+  .news{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-list{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#111827;padding:.6rem 1rem 1rem;gap:.2rem;display:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav-list.open{display:flex}
+  .nav-list a{display:block;padding:.7rem .6rem}
+  .cta-mini{display:none}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">66</span>662d<span>影院</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">☰ 菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#halls">影厅介绍</a></li>
+        <li><a href="#news">光影资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#about">品牌故事</a></li>
+        <li><a href="#contact">到店指引</a></li>
+      </ul>
+    </nav>
+    <a class="cta-mini" href="#halls">预约观影</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="tagline">IMMERSIVE CINEMA · 662D</span>
+      <h1>662d影院，把每一场电影<em>放进光里</em></h1>
+      <p class="hero-lead">662d影院坚持“画面够亮、声音够近、座椅够稳”的三条标准。我们从放映机的光通量到座椅的倾角都逐项调校，让观众走进影厅的那一刻，就把注意力交还给银幕。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#halls">查看影厅</a>
+        <a class="btn btn-ghost" href="#news">本月热映资讯</a>
+      </div>
+    </div>
+    <figure class="hero-card">
+      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="662d影院放映厅内整齐排列的座椅与亮起的银幕">
+      <figcaption>662d影院主厅：激光光源配合高增益银幕，边角亮度保持一致。</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>8厅</b><span>662d影院在营影厅</span></div>
+    <div class="stat"><b>4K</b><span>主流厅激光分辨率</span></div>
+    <div class="stat"><b>7.1.4</b><span>环绕沉浸声场</span></div>
+    <div class="stat"><b>0.9m</b><span>排距舒适观影尺度</span></div>
+  </div>
+</div>
+
+<section id="halls">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Screening Rooms</span>
+      <h2>662d影院的四种影厅，各有各的光</h2>
+      <p>不同影片适合不同的放映条件。点击标签筛选你想了解的类型，也可以给喜欢的影厅点个赞或收藏。</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="影厅类型筛选">
+      <button class="chip" data-filter="all" aria-pressed="true">全部影厅</button>
+      <button class="chip" data-filter="imax" aria-pressed="false">巨幕厅</button>
+      <button class="chip" data-filter="laser" aria-pressed="false">激光厅</button>
+      <button class="chip" data-filter="family" aria-pressed="false">亲子厅</button>
+    </div>
+
+    <div class="grid grid-3" id="hallGrid">
+      <article class="card" data-type="imax">
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="662d影院巨幕厅的超宽银幕与观众席视角">
+        <div class="card-body">
+          <h3>662d 巨幕厅</h3>
+          <p>19 米超宽银幕、双机高亮放映，动作片与科幻片的画面细节不会被压缩。前排座位做了抬升处理，任何角度都能看到完整画面。</p>
+          <div class="meta"><span class="tag">19米银幕</span><span class="tag">双机放映</span></div>
+          <div class="card-actions">
+            <button class="like-btn" data-count="126">👍 126</button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-type="laser">
+        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="662d影院激光厅内观众正在专注观看电影">
+        <div class="card-body">
+          <h3>662d 激光标准厅</h3>
+          <p>激光光源寿命稳定、亮度衰减慢，暗部层次更干净。662d影院所有标准厅均完成光源升级，适合文艺片与剧情片的细腻调性。</p>
+          <div class="meta"><span class="tag">激光光源</span><span class="tag">高对比度</span></div>
+          <div class="card-actions">
+            <button class="like-btn" data-count="98">👍 98</button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-type="family">
+        <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=70" alt="662d影院亲子厅内家长与孩子并排观影的场景">
+        <div class="card-body">
+          <h3>662d 亲子厅</h3>
+          <p>音量曲线单独校准，座椅间距加宽，方便亲子同坐。662d影院亲子厅提供儿童增高坐垫与可视看护位，家长可以安心看完一场动画片。</p>
+          <div class="meta"><span class="tag">加宽排距</span><span class="tag">音量校准</span></div>
+          <div class="card-actions">
+            <button class="like-btn" data-count="154">👍 154</button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-type="laser">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="662d影院放映机房中的放映机与光路">
+        <div class="card-body">
+          <h3>662d 杜比声效厅</h3>
+          <p>顶部与侧墙补充声道，声音有明确的方向感。662d影院声效厅的吸音处理让对白更清晰，低频不会糊成一片。</p>
+          <div class="meta"><span class="tag">7.1.4声场</span><span class="tag">吸音处理</span></div>
+          <div class="card-actions">
+            <button class="like-btn" data-count="87">👍 87</button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-type="imax">
+        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="662d影院午夜场影厅内的蓝色环境照明">
+        <div class="card-body">
+          <h3>662d 午夜场影厅</h3>
+          <p>夜间场次使用低亮度引导灯，不干扰银幕对比。午夜场常设经典修复片复映，662d影院希望把深夜留给真正想看电影的人。</p>
+          <div class="meta"><span class="tag">夜间场</span><span class="tag">经典复映</span></div>
+          <div class="card-actions">
+            <button class="like-btn" data-count="64">👍 64</button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-type="family">
+        <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=70" alt="662d影院休息区内的观众取票与等候">
+        <div class="card-body">
+          <h3>662d 弹性小厅</h3>
+          <p>可容纳 40 座的小空间，适合生日包场与影迷专场。662d影院小厅支持自选片单，也承接映后交流活动。</p>
+          <div class="meta"><span class="tag">40座</span><span class="tag">包场可选</span></div>
+          <div class="card-actions">
+            <button class="like-btn" data-count="41">👍 41</button>
+            <button class="fav-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="no-result" id="noResult">没有找到符合条件的影厅，试试切换其他标签。</p>
+  </div>
+</section>
+
+<section id="news" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cinema Journal</span>
+      <h2>662d影院的光影资讯</h2>
+      <p>排片调整、技术升级、影迷活动，662d影院把正在发生的事记录下来。</p>
+    </div>
+    <div class="news">
+      <div>
+        <ul class="news-list">
+          <li>
+            <time datetime="2026-12-20">2026-12-20</time>
+            <h3>662d影院巨幕厅完成银幕维护</h3>
+            <p>本轮维护重新校准了银幕张力与画面几何，边缘畸变进一步降低，662d影院巨幕厅的亮度和均匀度在现场测试中均有提升。</p>
+          </li>
+          <li>
+            <time datetime="2026-12-12">2026-12-12</time>
+            <h3>冬季片单公布：温暖与悬疑并行</h3>
+            <p>662d影院冬季片单覆盖家庭动画、悬疑犯罪与经典修复三大方向，激光厅承担大部分剧情片排映，午夜场保留复映时段。</p>
+          </li>
+          <li>
+            <time datetime="2026-12-03">2026-12-03</time>
+            <h3>亲子厅新增儿童增高坐垫</h3>
+            <p>为避免小观众被前排座椅遮挡，662d影院亲子厅配置了可调节增高坐垫，并在入场时由工作人员协助调平。</p>
+          </li>
+          <li>
+            <time datetime="2026-11-25">2026-11-25</time>
+            <h3>影迷夜：一场关于声音的公开课</h3>
+            <p>662d影院邀请声音指导分享环绕声场的构成，观众在声效厅现场感受声道分布与对白清晰度之间的关系。</p>
+          </li>
+        </ul>
+      </div>
+      <aside class="side-panel">
+        <h3>本周 662d影院 观影建议</h3>
+        <ul>
+          <li>大场面影片优先选择巨幕厅，坐第 7 至第 9 排体验更均衡。</li>
+          <li>对白密集的文艺片更适合激光标准厅，画面暗部层次干净。</li>
+          <li>带小朋友观影提前 15 分钟到场，亲子厅入场节奏更从容。</li>
+          <li>会员可在场次结束后 30 分钟内用积分兑换小食。</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>关于 662d影院 的常见问题</h2>
+      <p>观影前你可能想知道的细节，都在这里。</p>
+    </div>
+    <div class="search-box" role="search">
+      <label for="q" style="position:absolute;left:-9999px">搜索问题</label>
+      <input id="q" type="search" placeholder="输入关键词，例如：退票、座位、会员">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+    <p id="searchNote">共 6 条问题，输入关键词可快速筛选。</p>
+    <div class="faq" id="faqList">
+      <details open>
+        <summary>662d影院如何选座最舒服？</summary>
+        <p>巨幕厅建议选择银幕宽度中线附近、距离银幕约 1.2 至 1.5 倍高度的位置；激光标准厅前后排差异较小，中间区域即可。662d影院座位图上会标注最佳观影区，可以参照选择。</p>
+      </details>
+      <details>
+        <summary>场次开始后还能入场吗？</summary>
+        <p>可以。662d影院会在开场后保留入场通道，工作人员手持引导灯带你入座。为避免影响他人，建议在预告片结束前完成入场。</p>
+      </details>
+      <details>
+        <summary>退票和改签怎么处理？</summary>
+        <p>未取票场次支持在开场前 30 分钟通过购票渠道申请退票或改签；662d影院会员改签免手续费一次。已取票场次请到服务台办理。</p>
+      </details>
+      <details>
+        <summary>会员积分能兑换什么？</summary>
+        <p>662d影院会员积分可兑换小食、饮品升级与部分场次折扣，也可累计用于兑换包场时段。积分在每笔订单完成后自动入账。</p>
+      </details>
+      <details>
+        <summary>可以带外食进入吗？</summary>
+        <p>662d影院允许携带气味较轻的零食和饮用水，但带壳、重气味及易洒漏的食品请勿带入场内。影厅外休息区设有用餐位置。</p>
+      </details>
+      <details>
+        <summary>亲子厅适合多大的孩子？</summary>
+        <p>662d影院亲子厅面向学龄前及小学阶段的观众，提供增高坐垫和加宽排距。若影片音量较高，现场可申请借用隔音耳罩。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About</span>
+      <h2>662d影院 想做的事很简单</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:1.2fr .8fr;gap:2rem;align-items:start">
+      <div>
+        <p>662d影院成立于一群影迷的讨论里。我们发现在很多时候，观众走出影厅的第一句话不是评价影片，而是“画面太暗”“后边声音乱”。于是 662d影院从光源、声场、座椅三个最基础的地方开始重做，把放映这件事重新变回一件值得较真的事。</p>
+        <p>662d影院坚持每场放映前做光路检查，定期校准银幕张力，并为不同声效厅单独设计吸音结构。我们不追求夸张的卖点，只希望在两个小时里，观众不被打扰、不觉得累。662d影院也把会员当作长期观影的伙伴，用积分和专场活动，让反复走进同一家影院这件事变得自然。</p>
+      </div>
+      <div class="side-panel" style="background:linear-gradient(160deg,#0f5f6c,#12a3a3)">
+        <h3>662d影院 三条底线</h3>
+        <ul>
+          <li>放映亮度不低于片方推荐标准的 90%。</li>
+          <li>厅内异味与噪音问题当场处理，不拖到散场。</li>
+          <li>会员权益写清楚、算明白，不设隐藏门槛。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Visit</span>
+      <h2>到店指引</h2>
+      <p>662d影院位于城市综合体三层，地铁口步行可达，观影高峰建议提前 20 分钟到场取票。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?auto=format&fit=crop&w=800&q=70" alt="662d影院所在综合体的临街入口与指引标识">
+        <div class="card-body"><h3>交通方式</h3><p>地铁 3 号线文化广场站 B 口步行约 6 分钟；商场地下车库可享观影停车 3 小时优惠。</p></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1585647347384-2593bc35786b?auto=format&fit=crop&w=800&q=70" alt="662d影院服务台上的取票机与咨询人员">
+        <div class="card-body"><h3>服务时间</h3><p>平日 10:00 至 24:00，周末与节假日延长至次日 01:00。午夜场需提前在线上预约。</p></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1521133573892-e44906baee46?auto=format&fit=crop&w=800&q=70" alt="662d影院会员服务中心的柜台与座椅">
+        <div class="card-body"><h3>联系方式</h3><p>服务台：400-662-6620 转 3，会员与包场咨询请在 10:00 至 20:00 来电。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">66</span>662d<span>影院</span></a>
+        <p style="margin-top:.8rem;font-size:.88rem">662d影院，专注沉浸式观影的品牌。激光放映、环绕声场与舒适座席，陪你认真看完每一场电影。</p>
+      </div>
+      <div>
+        <h4>影厅</h4>
+        <ul>
+          <li><a href="#halls">662d 巨幕厅</a></li>
+          <li><a href="#halls">激光标准厅</a></li>
+          <li><a href="#halls">亲子厅</a></li>
+          <li><a href="#halls">杜比声效厅</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资讯</h4>
+        <ul>
+          <li><a href="#news">光影资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#about">品牌故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>到店</h4>
+        <ul>
+          <li><a href="#contact">交通方式</a></li>
+          <li><a href="#contact">服务时间</a></li>
+          <li><a href="#contact">联系方式</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 662d影院 · 保留所有权利</span>
+      <span>城市光影生活 · 沉浸式观影空间</span>
+    </div>
+  </div>
+</footer>
+
+<div class="tools">
+  <button type="button" id="copyLink" title="复制链接" aria-label="复制链接">🔗</button>
+  <a href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"MovieTheater",
+  "name":"662d影院",
+  "description":"662d影院是专注沉浸式观影的品牌，提供巨幕激光放映、环绕声场与舒适座席。",
+  "url":"https://www.662dcinema.example",
+  "telephone":"400-662-6620",
+  "address":{"@type":"PostalAddress","streetAddress":"文化广场综合体三层","addressLocality":"城市中心区","addressCountry":"CN"},
+  "openingHours":"Mo-Su 10:00-24:00",
+  "priceRange":"¥38-¥88"
+}
+</script>
+
+<script>
+(function(){
+  const toast=document.getElementById('toast');
+  let t;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(t);
+    t=setTimeout(()=>toast.classList.remove('show'),2000);
+  }
+
+  /* 移动端导航折叠 */
+  const toggle=document.getElementById('navToggle');
+  const list=document.getElementById('navList');
+  toggle.addEventListener('click',()=>{
+    const open=list.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  list.addEventListener('click',e=>{
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      list.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='☰ 菜单';
+    }
+  });
+
+  /* 影厅标签筛选 */
+  const chips=document.querySelectorAll('.chip');
+  const cards=document.querySelectorAll('#hallGrid .card');
+  const noResult=document.getElementById('noResult');
+  chips.forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      chips.forEach(c=>c.setAttribute('aria-pressed','false'));
+      chip.setAttribute('aria-pressed','true');
+      const f=chip.dataset.filter;
+      let visible=0;
+      cards.forEach(card=>{
+        const ok=(f==='all'||card.dataset.type===f);
+        card.style.display=ok?'':'none';
+        if(ok)visible++;
+      });
+      noResult.style.display=visible?'none':'block';
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const base=parseInt(btn.dataset.count,10);
+      const on=btn.classList.toggle('on');
+      btn.textContent=(on?'👍 ':'👍 ')+(on?base+1:base);
+      if(on)showToast('已点赞，感谢支持');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const on=btn.classList.toggle('on');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏':'已取消收藏');
+    });
+  });
+
+  /* FAQ 搜索过滤 */
+  const q=document.getElementById('q');
+  const items=document.querySelectorAll('#faqList details');
+  const note=document.getElementById('searchNote');
+  function doSearch(){
+    const kw=q.value.trim().toLowerCase();
+    let n=0;
+    items.forEach(d=>{
+      const hit=!kw||d.textContent.toLowerCase().includes(kw);
+      d.style.display=hit?'':'none';
+      if(hit){n++; if(kw)d.open=true;}
+    });
+    note.textContent=kw?('找到 '+n+' 条与“'+q.value.trim()+'”相关的问题'):'共 6 条问题，输入关键词可快速筛选。';
+  }
+  document.getElementById('searchBtn').addEventListener('click',doSearch);
+  q.addEventListener('input',doSearch);
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doSearch();}});
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',async()=>{
+    const url=location.href;
+    try{
+      if(navigator.clipboard&&window.isSecureContext){
+        await navigator.clipboard.writeText(url);
+      }else{
+        const ta=document.createElement('textarea');
+        ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('链接已复制，可分享给朋友');
+    }catch(err){
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+  });
+})();
+</script>
+</body>
+</html>
