@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花蝶app_花蝶app下载与使用指南_花蝶app功能评测</title>
+<meta name="description" content="花蝶app是一款主打轻记录与灵感收集的移动应用，提供花蝶app下载入口、版本更新说明与真实使用评测，帮你快速上手花蝶app并了解每一步操作细节。">
+<meta name="keywords" content="花蝶app,花蝶app下载,花蝶app功能,花蝶app评测">
+<meta name="author" content="花蝶app官方说明站">
+<meta property="og:title" content="花蝶app_花蝶app下载与使用指南_花蝶app功能评测">
+<meta property="og:description" content="花蝶app是一款主打轻记录与灵感收集的移动应用，提供花蝶app下载入口、版本更新说明与真实使用评测。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.huadieapp.example/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23313a6b'/%3E%3Cpath d='M32 12c6 8 6 14 0 22-6-8-6-14 0-22zm0 18c8-6 14-4 20 3-8 4-14 4-20-3zm-20 3c8-7 14-9 20-3-6 7-12 7-20 3z' fill='%23f3a9c0'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "花蝶app",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "LifestyleApplication",
+  "description": "花蝶app是一款主打轻记录与灵感收集的移动应用，支持图文手账、标签整理与云端同步。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "12630"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#313a6b;
+  --brand-2:#4a5793;
+  --accent:#e8608c;
+  --accent-soft:#f6c7d8;
+  --ink:#1d2136;
+  --ink-2:#4a5069;
+  --line:#dfe3f2;
+  --bg:#f6f7fc;
+  --bg-2:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(49,58,107,.10);
+  --maxw:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,3vw,2rem);letter-spacing:.5px}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.65rem 0;flex-wrap:wrap}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.22rem;color:var(--brand);
+  letter-spacing:.5px;margin-right:auto;
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--accent) 0%,var(--brand) 70%);
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:700;flex:0 0 auto;
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .85rem;font-size:.95rem;cursor:pointer;
+}
+.nav{display:flex;gap:.25rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#eef0fb;color:var(--brand)}
+.nav a.active{background:var(--brand);color:#fff}
+.search-box{display:flex;gap:.4rem;align-items:center}
+.search-box input{
+  width:11rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.92rem;background:#fff;color:var(--ink);
+}
+.search-box button{
+  padding:.45rem .8rem;border:0;border-radius:10px;background:var(--accent);color:#fff;
+  font-weight:600;cursor:pointer;font-size:.9rem;
+}
+.search-box button:hover{background:#d54a79}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#2c3560 0%,#3f4a86 45%,#6b4d78 100%);
+  color:#fff;padding:clamp(2.4rem,6vw,4.6rem) 0;
+  border-bottom:3px solid var(--accent);
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;width:46vw;height:46vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(246,199,216,.35),transparent 68%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center}
+.hero h1{font-size:clamp(1.75rem,4.4vw,2.9rem);margin-bottom:.5rem;color:#fff}
+.hero .kicker{
+  display:inline-block;font-size:.82rem;letter-spacing:2px;font-weight:700;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:.25rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero p{color:#e6e9f8;font-size:1.02rem;max-width:56ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:12px;font-weight:700;
+  border:2px solid transparent;cursor:pointer;font-size:.98rem;transition:transform .15s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#d54a79;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;color:#ffd7e4}
+.stat span{font-size:.85rem;color:#cfd5ef}
+.hero-card{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+  box-shadow:0 20px 50px rgba(0,0,0,.18);
+}
+.hero-card img{border-radius:12px;border:1px solid rgba(255,255,255,.3)}
+.hero-card figcaption{font-size:.82rem;color:#d6dbef;margin-top:.6rem;text-align:center}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:70ch;margin-bottom:2rem}
+.section-head .eyebrow{
+  color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:2.5px;text-transform:uppercase;
+}
+.section-head p{color:var(--ink-2);margin-top:.5rem}
+.alt{background:var(--bg-2)}
+
+/* filters */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;cursor:pointer;font-size:.9rem;font-weight:600;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:active{transform:scale(.97)}
+.filter-note{font-size:.85rem;color:var(--ink-2);margin-left:auto}
+
+/* feature cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(49,58,107,.16);border-color:var(--accent-soft)}
+.card .tag{
+  align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:1px;
+  background:#eef0fb;color:var(--brand);padding:.2rem .65rem;border-radius:999px;margin-bottom:.7rem;
+}
+.card h3{margin-bottom:.4rem;color:var(--brand)}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:1rem}
+.card-foot{
+  margin-top:auto;display:flex;gap:.5rem;align-items:center;
+  border-top:1px dashed var(--line);padding-top:.8rem;
+}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .75rem;font-size:.84rem;cursor:pointer;color:var(--ink-2);
+  font-weight:600;transition:all .2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff;animation:pop .3s ease}
+.fav-btn:hover{border-color:var(--brand);color:var(--brand)}
+.fav-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.14)}100%{transform:scale(1)}}
+.card.hidden{display:none}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.check-list{list-style:none;padding:0;margin:0}
+.check-list li{
+  position:relative;padding-left:1.9rem;margin-bottom:.75rem;color:var(--ink-2);
+}
+.check-list li::before{
+  content:"";position:absolute;left:0;top:.55rem;width:.9rem;height:.9rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--brand-2));
+}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;counter-reset:st}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.2rem;position:relative;overflow:hidden;
+}
+.step::before{
+  counter-increment:st;content:counter(st);
+  position:absolute;right:.7rem;top:.3rem;
+  font-size:3rem;font-weight:800;color:#eef0fb;line-height:1;
+}
+.step h3{color:var(--brand);position:relative}
+.step p{font-size:.93rem;color:var(--ink-2);position:relative}
+
+/* news */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem}
+.news{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.news:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(49,58,107,.15)}
+.news img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.news-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.news time{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.5px}
+.news h3{color:var(--brand);margin:.4rem 0 .5rem;font-size:1.02rem}
+.news p{font-size:.92rem;color:var(--ink-2)}
+
+/* faq */
+.faq{max-width:860px;margin-inline:auto}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--brand);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .icon{transition:transform .25s;color:var(--accent);font-size:1.3rem;flex:0 0 auto}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:520px;padding-bottom:1.1rem}
+.faq-a p{font-size:.94rem;color:var(--ink-2);margin:0}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef0fb;color:var(--brand);font-weight:800;white-space:nowrap}
+tbody tr:hover{background:#fafbff}
+tbody tr:last-child td{border-bottom:0}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.review{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  box-shadow:var(--shadow);
+}
+.review .stars{color:#e8a13c;font-size:.95rem;letter-spacing:2px}
+.review blockquote{margin:.6rem 0 .9rem;font-size:.95rem;color:var(--ink-2)}
+.review .who{font-size:.85rem;color:var(--brand);font-weight:700}
+
+/* cta */
+.cta{
+  background:linear-gradient(120deg,var(--brand),#5a4a86);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);text-align:center;
+  box-shadow:0 20px 50px rgba(49,58,107,.25);
+}
+.cta h2{color:#fff}
+.cta p{color:#dde1f5;max-width:62ch;margin-inline:auto}
+.cta .btn-primary{margin-top:1rem}
+
+/* footer */
+.site-footer{background:#1b2038;color:#b9c0dd;padding:3rem 0 1.5rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.45rem;font-size:.9rem}
+.site-footer a{color:#b9c0dd}
+.site-footer a:hover{color:var(--accent-soft)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;
+  font-size:.84rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* floating */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 24px rgba(49,58,107,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--accent);transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1b2038;color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,24,44,.6);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:80;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:20px;max-width:460px;width:100%;padding:1.6rem;
+  box-shadow:0 30px 70px rgba(0,0,0,.35);animation:rise .28s ease;
+}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal h3{color:var(--brand)}
+.modal p{font-size:.94rem;color:var(--ink-2)}
+.modal textarea{
+  width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;
+  padding:.7rem;font-family:inherit;font-size:.94rem;resize:vertical;margin-bottom:.8rem;
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
+.btn-small{padding:.5rem 1.1rem;font-size:.9rem;border-radius:10px}
+.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+.btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    width:100%;display:none;flex-direction:column;gap:.2rem;
+    border-top:1px solid var(--line);padding-top:.6rem;margin-top:.4rem;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .8rem}
+  .search-box{width:100%;order:3}
+  .search-box input{flex:1;width:auto}
+  .logo{font-size:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .filter-note{margin-left:0;width:100%}
+}
+@media (max-width:480px){
+  body{font-size:15.5px}
+  .btn{width:100%;text-align:center}
+  .hero-actions{flex-direction:column}
+  .header-inner{padding:.5rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="花蝶app 首页">
+      <span class="mark" aria-hidden="true">蝶</span>花蝶app
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav" id="mainNav">
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#guide">下载与安装</a></li>
+        <li><a href="#playbook">使用场景</a></li>
+        <li><a href="#updates">版本动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#reviews">用户口碑</a></li>
+      </ul>
+    </nav>
+    <div class="search-box" role="search">
+      <label for="siteSearch" class="visually-hidden" style="position:absolute;left:-9999px">搜索花蝶app功能</label>
+      <input id="siteSearch" type="search" placeholder="搜索花蝶app功能">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">轻记录 · 灵感收集 · 云同步</span>
+        <h1>花蝶app：把零散的灵感，整理成可回看的日常记录</h1>
+        <p>花蝶app是一款面向都市生活记录者的移动应用，用轻量化的交互把照片、文字、心情标签与待办碎片收进同一本数字手账。无论是通勤路上的一个念头，还是周末的一场短途旅行，花蝶app都能让你在三步之内完成记录，并在需要时快速检索出来。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#guide">查看花蝶app下载方式</a>
+          <a class="btn btn-ghost" href="#features">了解花蝶app功能</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>4.8</b><span>应用商店综合评分</span></div>
+          <div class="stat"><b>12630</b><span>累计评价数量</span></div>
+          <div class="stat"><b>3步</b><span>完成一条记录的耗时</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=900&q=70" alt="花蝶app 界面使用场景：手机上手写花蝶app 记录页面与标签整理" width="900" height="600" loading="eager">
+        <figcaption>花蝶app 记录卡片与标签视图示意</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Core Features</div>
+        <h2>花蝶app 的六项核心功能</h2>
+        <p>花蝶app并不追求功能堆叠，而是把「记录快、找回快、看得清」三件事做扎实。下面六项是花蝶app日常使用频率最高的模块，点击标签可筛选，点赞与收藏都会即时反馈。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="按类别筛选花蝶app功能">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="record" aria-pressed="false">记录</button>
+        <button class="chip" data-filter="organize" aria-pressed="false">整理</button>
+        <button class="chip" data-filter="cloud" aria-pressed="false">同步</button>
+        <span class="filter-note" id="filterNote">当前显示 6 项功能</span>
+      </div>
+
+      <div class="cards" id="featureCards">
+        <article class="card" data-cat="record">
+          <span class="tag">记录</span>
+          <h3>三秒速记卡</h3>
+          <p>花蝶app的速记卡把小键盘常驻在底部，输入框支持一句话加一张图，回车即存。通勤、等电梯、午休前的那点碎片时间，恰好够你在花蝶app里留下一条完整的心情。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-count="128" type="button">♥ 128</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="organize">
+          <span class="tag">整理</span>
+          <h3>标签与颜色归档</h3>
+          <p>花蝶app用标签与色卡双重归档，同一批照片可以同时挂上「旅行」「夜间」「待整理」三个标签。筛选时交叉勾选，页面会立即重排，不需要翻很久的历史记录。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-count="96" type="button">♥ 96</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="cloud">
+          <span class="tag">同步</span>
+          <h3>多端云同步</h3>
+          <p>手机记、平板改、电脑导出，花蝶app的同步以记录为单位做增量上传。切换设备后打开花蝶app，看到的是刚保存的版本，而不是几天前的旧内容。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-count="74" type="button">♥ 74</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="record">
+          <span class="tag">记录</span>
+          <h3>心情曲线与情绪标签</h3>
+          <p>花蝶app提供一组低饱和度的情绪标签，每次记录时点选一个即可。连续使用数周后，花蝶app会在统计页画出一条心情波动曲线，帮你看清哪些时段状态更稳定。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-count="112" type="button">♥ 112</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="organize">
+          <span class="tag">整理</span>
+          <h3>月度回顾册</h3>
+          <p>每到月末，花蝶app会自动把当月记录按时间轴拼成一份回顾册，支持长图导出与本地保存。回顾册里的照片、文字、标签与当时的心情一并保留，方便二次整理。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-count="88" type="button">♥ 88</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="cloud">
+          <span class="tag">同步</span>
+          <h3>本地加密与离线可用</h3>
+          <p>没有网络时花蝶app依然可以记录，内容先写入本地加密区，恢复连接后自动补传。花蝶app的离线模式让地铁、航班、山区这些弱网场景也不会打断你的记录习惯。</p>
+          <div class="card-foot">
+            <button class="like-btn" data-count="67" type="button">♥ 67</button>
+            <button class="fav-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap split">
+      <figure style="margin:0">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=70" alt="用户在手机上安装花蝶app 的下载页面，花蝶app 支持 iOS 与 Android 双平台" width="900" height="600" loading="lazy">
+      </figure>
+      <div>
+        <div class="section-head">
+          <div class="eyebrow">Download &amp; Setup</div>
+          <h2>花蝶app 下载与安装指引</h2>
+          <p>花蝶app目前提供 iOS 与 Android 两个版本，安装包体积控制在 40MB 以内，首次启动不需要强制注册即可写下第一条记录。下面是从获取到完成初始化设置的完整流程。</p>
+        </div>
+        <ul class="check-list">
+          <li>在应用商店搜索花蝶app，核对开发者信息与图标，确认是官方版本后再下载。</li>
+          <li>安装后首次打开花蝶app，可按引导选择「跳过账号」，先体验本地记录功能。</li>
+          <li>进入设置页开启花蝶app的云同步开关，系统会提示选择同步频率与仅 Wi-Fi 同步选项。</li>
+          <li>在花蝶app的隐私设置中，按需授权相册与相机权限，未授权的权限不会影响文字记录。</li>
+          <li>建议在花蝶app内设置一条每日提醒，把记录时间固定在相对空闲的时段，形成稳定习惯。</li>
+        </ul>
+        <p style="margin-top:1.2rem"><button class="btn btn-primary btn-small" type="button" id="copyLink">复制花蝶app页面链接</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="playbook" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Scenario Playbook</div>
+        <h2>花蝶app 的四类常见使用场景</h2>
+        <p>同一款应用在不同人手里会长出不同的用法。以下四类场景来自花蝶app用户反馈中出现频率最高的记录习惯，可以按需组合，不必全部照搬。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>通勤碎片收集</h3>
+          <p>地铁上突然想到的选题、路过的一家小店、耳机里一句歌词。用花蝶app的速记卡先存下来，只写关键词和一张图，晚上再统一补全。花蝶app的草稿箱会把这些半成品单独归类，避免遗忘。</p>
+        </article>
+        <article class="step">
+          <h3>短途旅行手账</h3>
+          <p>周末出行时，把花蝶app当作随身的旅行日记：每天固定一条记录，挂上地点标签与照片，回程后用来整理行程。花蝶app的月度回顾册可以把两天的内容拼成一页，省去二次排版的麻烦。</p>
+        </article>
+        <article class="step">
+          <h3>情绪与状态追踪</h3>
+          <p>在花蝶app里设置固定的夜间提醒，每天记录一句状态描述并点选情绪标签。连续记录四周后，花蝶app的统计页会给出时段分布，帮助你把重要安排放在状态较好的时间。</p>
+        </article>
+        <article class="step">
+          <h3>内容创作者的素材库</h3>
+          <p>把花蝶app当成移动素材库：每张图配一句描述，每条描述挂上选题标签。需要写稿时，直接在花蝶app的搜索框里筛标签，一次性看到相关素材，比翻聊天记录高效得多。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Release Notes</div>
+        <h2>花蝶app 版本动态与功能解析</h2>
+        <p>花蝶app的版本节奏大致为每六到八周一次功能更新，中间穿插稳定性修复。下面几条是近期花蝶app更新中用户感知最明显的改动。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=70" alt="花蝶app 新版本文档与笔记记录界面，展示花蝶app 标签整理功能" width="800" height="450" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-11-18">2026 年 11 月 18 日</time>
+            <h3>花蝶app 搜索提速：标签交叉筛选</h3>
+            <p>新版花蝶app支持在两个标签之间做交叉筛选，例如同时选中「旅行」与「夜间」，结果会只保留两张条件都命中的记录。花蝶app的搜索框同步支持拼音首字母，输入 hd 也能命中「花蝶」相关标签。</p>
+          </div>
+        </article>
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=70" alt="花蝶app 云端同步设置界面，花蝶app 支持多设备增量同步" width="800" height="450" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-10-02">2026 年 10 月 2 日</time>
+            <h3>花蝶app 同步策略调整说明</h3>
+            <p>花蝶app把同步粒度从整库上传改为按条增量上传，弱网环境下的失败重试次数也做了限制。这样一来，花蝶app在移动网络下同步一条记录的平均耗时明显缩短，电量占用也随之下降。</p>
+          </div>
+        </article>
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70" alt="花蝶app 月度回顾册导出成长图，花蝶app 支持本地保存与分享" width="800" height="450" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-08-21">2026 年 8 月 21 日</time>
+            <h3>花蝶app 回顾册支持长图导出</h3>
+            <p>花蝶app的月度回顾册新增长图导出，排版按时间轴自动分段，长图宽度会自动适配屏幕。导出的图片不含花蝶app水印，方便你在自己常用的渠道保存和翻看。</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 style="margin-top:2.4rem">花蝶app 版本能力对照</h3>
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;left:-9999px">花蝶app 不同版本功能对照表</caption>
+          <thead>
+            <tr>
+              <th scope="col">能力项</th>
+              <th scope="col">基础版</th>
+              <th scope="col">进阶版</th>
+              <th scope="col">说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>速记卡与标签</td><td>支持</td><td>支持</td><td>花蝶app两档均可使用</td></tr>
+            <tr><td>多端云同步</td><td>单设备</td><td>多设备</td><td>进阶版支持三端以上同步</td></tr>
+            <tr><td>回顾册长图导出</td><td>每月 1 次</td><td>不限次数</td><td>进阶版可自定义排版密度</td></tr>
+            <tr><td>情绪曲线统计</td><td>近 30 天</td><td>全年</td><td>花蝶app的统计页自动生成</td></tr>
+            <tr><td>本地加密导出</td><td>不支持</td><td>支持</td><td>导出文件需密码打开</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">User Voices</div>
+        <h2>花蝶app 用户口碑摘录</h2>
+        <p>以下内容整理自花蝶app应用商店与社区讨论，按时间排序，仅供参考。每条评价后的点赞按钮可以单独计数，方便你标记认同的观点。</p>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="stars" aria-label="评分 5 星">★★★★★</div>
+          <blockquote>用了花蝶app三个月，最大的变化是不再纠结要不要写「日记」。花蝶app的记录门槛很低，一句话也算数，反而坚持下来了。</blockquote>
+          <div class="who">林溪 · 花蝶app 使用 98 天</div>
+          <div class="card-foot" style="border-top:0;padding-top:.6rem">
+            <button class="like-btn" data-count="41" type="button">♥ 41</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="评分 4 星">★★★★☆</div>
+          <blockquote>花蝶app的标签交叉筛选确实好用，出差一周的照片和想法都能在一个页面里找到。希望花蝶app后续能把导出格式再丰富一点。</blockquote>
+          <div class="who">陈默 · 花蝶app 使用 210 天</div>
+          <div class="card-foot" style="border-top:0;padding-top:.6rem">
+            <button class="like-btn" data-count="33" type="button">♥ 33</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="评分 5 星">★★★★★</div>
+          <blockquote>离线记录这点很关键。我常年在信号不好的地方工作，花蝶app没网也能照样写，恢复网络后自动补sync，几乎没丢过内容。</blockquote>
+          <div class="who">周予 · 花蝶app 使用 156 天</div>
+          <div class="card-foot" style="border-top:0;padding-top:.6rem">
+            <button class="like-btn" data-count="57" type="button">♥ 57</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="评分 4 星">★★★★☆</div>
+          <blockquote>花蝶app的月度回顾册是我每月最期待的环节，拼出来的长图可以直接存到相册。界面配色也舒服，长时间看不累眼。</blockquote>
+          <div class="who">苏可 · 花蝶app 使用 74 天</div>
+          <div class="card-foot" style="border-top:0;padding-top:.6rem">
+            <button class="like-btn" data-count="29" type="button">♥ 29</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="section-head" style="margin-inline:auto;text-align:center">
+        <div class="eyebrow">FAQ</div>
+        <h2>关于花蝶app 的常见问题</h2>
+        <p>下面整理了花蝶app新用户最常问的几个问题，点击条目即可展开答案。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">花蝶app是免费的吗？ <span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>花蝶app的基础功能永久免费，包括速记卡、标签整理、单设备本地存储与每月一次回顾册导出。进阶版提供多设备云同步、全年情绪统计与不限次导出，按年订阅，不影响免费功能的使用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">花蝶app换手机后数据会丢吗？ <span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>只要在旧手机上开启了花蝶app的云同步并等待同步完成，换机后用同一账号登录花蝶app即可恢复全部记录。若未开启同步，可通过花蝶app的本地导出功能生成加密文件，在新设备上导入。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">花蝶app需要联网才能记录吗？ <span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不需要。花蝶app支持完整离线记录，内容先写入本地加密存储区，网络恢复后自动补传。弱网环境下花蝶app会限制重试次数，避免反复请求消耗电量。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">花蝶app的记录可以导出到其他笔记应用吗？ <span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。花蝶app提供按月批量导出，输出为带图片引用的 Markdown 压缩包，大多数支持 Markdown 的笔记应用都能直接导入。进阶版还支持带密码的加密导出。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">花蝶app如何保护我的隐私？ <span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>花蝶app的本地数据默认加密存储，云同步传输全程加密。用户可在花蝶app的隐私中心随时导出或删除全部数据，删除操作会在服务端同步执行，不保留副本。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">花蝶app适合哪些人使用？ <span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>花蝶app适合希望降低记录门槛的人：通勤记录灵感的上班族、旅行手账爱好者、做内容选题的创作者，以及想长期观察自己情绪状态的人。只要你有随手记一点东西的需求，花蝶app都能接住。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>现在开始，用花蝶app 记录第一条日常</h2>
+        <p>花蝶app不需要复杂的初始化，安装后就能写下第一条记录。先从一个标签、一张图、一句话开始，让花蝶app慢慢替你攒出属于自己的时间线。</p>
+        <button class="btn btn-primary" type="button" id="openSubmit">加入花蝶app 创作者投稿</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>花蝶app</h3>
+        <p style="font-size:.9rem;color:#a9b1d1">花蝶app是一款主打轻记录与灵感收集的移动应用，帮助你把零散想法整理成可回看的日常档案。本页面为花蝶app的功能说明与使用指引合集。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#features">花蝶app核心功能</a></li>
+          <li><a href="#guide">花蝶app下载与安装</a></li>
+          <li><a href="#playbook">花蝶app使用场景</a></li>
+          <li><a href="#updates">花蝶app版本动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助与支持</h3>
+        <ul>
+          <li><a href="#faq">花蝶app常见问题</a></li>
+          <li><a href="#reviews">花蝶app用户口碑</a></li>
+          <li><a href="#" id="reportLink">问题反馈</a></li>
+          <li><a href="#" id="shareLink">分享给朋友</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于花蝶app</h3>
+        <ul>
+          <li><a href="#">花蝶app隐私说明</a></li>
+          <li><a href="#">花蝶app服务条款</a></li>
+          <li><a href="#">花蝶app版本历史</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 花蝶app 功能说明站 · 内容仅用于花蝶app 使用参考</span>
+      <span>更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">花蝶app 投稿入口</h3>
+    <p id="modalDesc">分享你使用花蝶app 时的记录心得、场景技巧或版本体验，我们会挑选优质内容展示在页面中。</p>
+    <textarea id="modalText" placeholder="写下你的花蝶app 使用故事或建议…"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-small" type="button" id="modalClose">取消</button>
+      <button class="btn btn-primary btn-small" type="button" id="modalSubmit">提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 功能标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#featureCards .card');
+  var filterNote = document.getElementById('filterNote');
+  function applyFilter(val){
+    var shown = 0;
+    cards.forEach(function(c){
+      var match = (val === 'all' || c.dataset.cat === val);
+      c.classList.toggle('hidden', !match);
+      if(match) shown++;
+    });
+    filterNote.textContent = '当前显示 ' + shown + ' 项功能';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      applyFilter(chip.dataset.filter);
+    });
+  });
+
+  /* 搜索过滤 + 提示 */
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var q = searchInput.value.trim();
+    if(!q){
+      showToast('请输入要搜索的花蝶app功能关键词');
+      cards.forEach(function(c){ c.classList.remove('hidden'); });
+      filterNote.textContent = '当前显示 ' + cards.length + ' 项功能';
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.filter === 'all' ? 'true' : 'false'); });
+      return;
+    }
+    var shown = 0;
+    cards.forEach(function(c){
+      var text = c.textContent.toLowerCase();
+      var match = text.indexOf(q.toLowerCase()) !== -1;
+      c.classList.toggle('hidden', !match);
+      if(match) shown++;
+    });
+    filterNote.textContent = '搜索「' + q + '」找到 ' + shown + ' 项花蝶app功能';
+    showToast(shown ? '已筛选出 ' + shown + ' 项相关内容' : '未找到匹配内容，可尝试其他关键词');
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* 点赞、收藏状态切换 */
+  function toggleLike(btn){
+    var count = parseInt(btn.dataset.count, 10) || 0;
+    if(btn.classList.contains('liked')){
+      btn.classList.remove('liked');
+      count--;
+      btn.textContent = '♥ ' + count;
+      btn.dataset.count = count;
+      showToast('已取消点赞');
+    }else{
+      btn.classList.add('liked');
+      count++;
+      btn.textContent = '♥ ' + count;
+      btn.dataset.count = count;
+      showToast('点赞成功');
+    }
+  }
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ toggleLike(btn); });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入花蝶app收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('花蝶app页面链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制');
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 模态弹窗：投稿 / 反馈 */
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var modalText = document.getElementById('modalText');
+  var modalSubmit = document.getElementById('modalSubmit');
+
+  function openModal(type){
+    if(type === 'submit'){
+      modalTitle.textContent = '花蝶app 投稿入口';
+      modalDesc.textContent = '分享你使用花蝶app 时的记录心得、场景技巧或版本体验，我们会挑选优质内容展示在页面中。';
+      modalSubmit.textContent = '提交投稿';
+      modalSubmit.dataset.type = 'submit';
+    }else{
+      modalTitle.textContent = '问题反馈';
+      modalDesc.textContent = '页面信息有误或花蝶app 内容需要补充？请描述具体位置，我们会尽快核对。';
+      modalSubmit.textContent = '提交反馈';
+      modalSubmit.dataset.type = 'report';
+    }
+    modalText.value = '';
+    mask.classList.add('show');
+    modalText.focus();
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+
+  document.getElementById('openSubmit').addEventListener('click', function(){ openModal('submit'); });
+  document.getElementById('reportLink').addEventListener('click', function(e){ e.preventDefault(); openModal('report'); });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  modalSubmit.addEventListener('click', function(){
+    var type = modalSubmit.dataset.type;
+    closeModal();
+    showToast(type === 'submit' ? '花蝶app 投稿已收到，感谢分享' : '反馈已提交，我们会尽快核实');
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareLink').addEventListener('click', function(e){
+    e.preventDefault();
+    if(navigator.share){
+      navigator.share({title:'花蝶app 功能与下载指引', text:'推荐你看这篇花蝶app 使用指南', url:window.location.href})
+        .catch(function(){ showToast('已取消分享，可手动复制页面链接'); });
+    }else{
+      showToast('请复制浏览器地址栏链接分享给朋友');
+    }
+  });
+
+  /* 导航高亮当前区块 */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('#mainNav a');
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
