@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gm版本库_传奇游戏源码资源_服务端版本下载</title>
+<meta name="description" content="gm版本库提供传奇游戏服务端版本、引擎源码与配套脚本资源，涵盖版本检索、整理说明、部署要点与更新资讯，帮助开发者快速找到合适的服务端版本。">
+<meta name="keywords" content="gm版本库,传奇源码,服务端版本,游戏引擎,版本下载">
+<meta name="author" content="gm版本库">
+<meta property="og:title" content="gm版本库_传奇游戏源码资源_服务端版本下载">
+<meta property="og:description" content="gm版本库汇聚多引擎服务端版本与脚本资源，提供规范化整理、版本说明与部署要点，是开发者查找传奇游戏源码的常用参考站。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2b5fa8;
+  --brand-dark:#1c3f75;
+  --brand-light:#e8f0fb;
+  --accent:#e0742a;
+  --ink:#22272e;
+  --ink-soft:#4a5563;
+  --line:#d7dee8;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,50,90,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem);}
+h2{font-size:clamp(1.35rem,2.8vw,2rem);}
+h3{font-size:clamp(1.05rem,2vw,1.25rem);}
+.container{
+  width:min(1180px,92vw);
+  margin-inline:auto;
+}
+.skip{
+  position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;
+  padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:200;
+}
+.skip:focus{left:0;}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:1.25rem;letter-spacing:.5px;
+  color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--brand));
+  display:inline-block;
+}
+.logo:hover{text-decoration:none;color:var(--brand);}
+.nav-toggle{
+  background:var(--brand-light);border:1px solid var(--line);color:var(--brand-dark);
+  border-radius:10px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer;display:none;
+}
+.nav-toggle:focus{outline:3px solid rgba(43,95,168,.35);}
+.main-nav ul{display:flex;gap:.35rem;flex-wrap:wrap;}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;
+  color:var(--ink-soft);font-size:.95rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.main-nav a[aria-current="true"]{background:var(--brand);color:#fff;}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(150deg,#1c3f75 0%,#2b5fa8 55%,#3a78c4 100%);
+  color:#fff;padding:3.4rem 0 3rem;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-6vw;width:38vw;height:38vw;
+  background:radial-gradient(circle,rgba(224,116,42,.35),transparent 65%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero h1{color:#fff;margin-bottom:.5em;}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:rgba(255,255,255,.9);max-width:36em;}
+.hero-badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem;}
+.badge{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  padding:.32rem .8rem;border-radius:99px;font-size:.85rem;
+}
+.hero-cta{margin-top:1.6rem;display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:.7rem 1.35rem;border-radius:10px;
+  font-weight:600;font-size:.96rem;border:2px solid transparent;cursor:pointer;
+  transition:transform .18s,background .2s,box-shadow .2s,color .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,116,42,.35);}
+.btn-primary:hover,.btn-primary:focus{transform:translateY(-2px);color:#fff;text-decoration:none;box-shadow:0 12px 26px rgba(224,116,42,.45);}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff;}
+.btn-ghost:hover,.btn-ghost:focus{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;transform:translateY(-2px);}
+.hero-figure{
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 50px rgba(8,24,52,.4);
+  border:1px solid rgba(255,255,255,.25);
+}
+.hero-figure figcaption{
+  background:rgba(12,30,60,.85);color:rgba(255,255,255,.82);
+  font-size:.82rem;padding:.6rem .9rem;
+}
+
+/* ---------- Sections ---------- */
+section{padding:3.2rem 0;}
+.section-head{max-width:44em;margin-bottom:1.8rem;}
+.section-head h2{color:var(--brand-dark);}
+.section-head p{color:var(--ink-soft);}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.5rem;
+}
+
+/* feature cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-6px);box-shadow:0 16px 34px rgba(27,50,90,.14);
+  border-color:#b9cdea;
+}
+.card h3{color:var(--brand-dark);}
+.card p{color:var(--ink-soft);margin:.4rem 0 0;font-size:.95rem;}
+.icon-badge{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:800;
+  margin-bottom:.8rem;font-size:1.05rem;
+}
+
+/* resources / filter */
+.toolbar{
+  display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;box-shadow:var(--shadow);margin-bottom:1.4rem;
+}
+.search-box{flex:1 1 260px;min-width:200px;position:relative;}
+.search-box input{
+  width:100%;padding:.62rem .9rem .62rem 2.2rem;border-radius:10px;
+  border:1px solid var(--line);font-family:inherit;font-size:.95rem;
+  background:#fbfcfe;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid rgba(43,95,168,.45);border-color:var(--brand);}
+.search-box .mag{
+  position:absolute;left:.72rem;top:50%;transform:translateY(-50%);
+  color:#8494a8;font-size:.95rem;pointer-events:none;
+}
+.filter-tags{display:flex;gap:.45rem;flex-wrap:wrap;}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.4rem .85rem;border-radius:99px;font-size:.86rem;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.tag-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.result-hint{font-size:.86rem;color:var(--ink-soft);margin-left:auto;}
+
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.1rem;}
+.res-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.res-card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(27,50,90,.13);}
+.res-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe7f3;}
+.res-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.res-card:hover .res-thumb img{transform:scale(1.05);}
+.res-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.res-body h3{font-size:1.02rem;margin:0;color:var(--brand-dark);}
+.res-meta{font-size:.82rem;color:#7b8798;}
+.res-desc{font-size:.9rem;color:var(--ink-soft);margin:0;flex:1;}
+.res-actions{display:flex;gap:.5rem;align-items:center;margin-top:.35rem;}
+.chip{
+  font-size:.75rem;padding:.15rem .55rem;border-radius:6px;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:600;
+}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:.32rem .68rem;font-size:.82rem;cursor:pointer;font-family:inherit;
+  color:var(--ink-soft);transition:all .18s;display:inline-flex;gap:.32rem;align-items:center;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.like-btn.active{background:#fdeee2;border-color:var(--accent);color:#b35a1b;}
+.fav-btn.active{background:#fffbdd;border-color:#d9b400;color:#8a6d00;}
+.fav-btn.active::after{content:"已收藏";font-weight:700;}
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:var(--ink-soft);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step;}
+.step{
+  background:var(--card);border-radius:var(--radius);padding:1.3rem;
+  border:1px solid var(--line);position:relative;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  font-size:1.6rem;font-weight:800;color:var(--brand-light);
+  position:absolute;right:.9rem;top:.5rem;line-height:1;
+}
+.step h3{font-size:1rem;color:var(--brand-dark);}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+/* article / news */
+.news-list{display:grid;gap:1rem;}
+.news-item{
+  display:grid;grid-template-columns:190px 1fr;gap:1.1rem;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:box-shadow .22s,transform .22s;
+}
+.news-item:hover{box-shadow:0 14px 32px rgba(27,50,90,.12);transform:translateY(-3px);}
+.news-item .thumb{aspect-ratio:16/10;background:#dfe7f3;overflow:hidden;}
+.news-item .thumb img{width:100%;height:100%;object-fit:cover;}
+.news-content{padding:1rem 1.1rem 1rem .1rem;}
+.news-content h3{font-size:1.03rem;margin-bottom:.3rem;}
+.news-content p{font-size:.9rem;color:var(--ink-soft);margin:0 0 .5rem;}
+.news-date{font-size:.8rem;color:#8494a8;}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:60rem;}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  font-family:inherit;font-size:.98rem;font-weight:600;color:var(--brand-dark);
+  padding:1rem 1.1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover,.faq-q:focus{background:var(--brand-light);outline:none;}
+.faq-q .mark{color:var(--accent);font-weight:800;transition:transform .25s;}
+.faq-item.open .faq-q .mark{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.1rem;color:var(--ink-soft);font-size:.93rem;
+}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem;}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#1c3f75,#2b5fa8);
+  color:#fff;border-radius:var(--radius);padding:2.2rem 1.8rem;
+  display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.cta-band h2{color:#fff;margin:0 0 .3rem;}
+.cta-band p{margin:0;color:rgba(255,255,255,.88);font-size:.95rem;}
+
+/* footer */
+.site-footer{
+  background:#16243c;color:#c3cddd;padding:2.6rem 0 1.4rem;margin-top:2rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+.site-footer p{font-size:.9rem;color:#9fb0c9;margin:.4rem 0;}
+.site-footer a{color:#c3cddd;font-size:.9rem;}
+.site-footer a:hover,.site-footer a:focus{color:#fff;}
+.site-footer li{margin-bottom:.35rem;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:#8fa1ba;
+}
+.copy-btn{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:#fff;border-radius:8px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;
+  font-family:inherit;
+}
+.copy-btn:hover{background:rgba(255,255,255,.22);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;z-index:90;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(27,50,90,.28);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+.to-top:hover,.to-top:focus{background:var(--brand-dark);}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#1c2c4a;color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;z-index:150;opacity:0;pointer-events:none;transition:.25s;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4vw 1rem;
+    box-shadow:0 12px 24px rgba(27,50,90,.12);
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.2rem;}
+  .main-nav a{padding:.65rem .8rem;}
+  .grid-3,.steps{grid-template-columns:1fr;}
+  .news-item{grid-template-columns:1fr;}
+  .news-item .thumb{aspect-ratio:16/7;}
+  .news-content{padding:0 1.05rem 1.05rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+  .result-hint{margin-left:0;width:100%;}
+  body{font-size:15.5px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo"><span class="dot" aria-hidden="true"></span>gm版本库</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features" aria-current="true">版本特色</a></li>
+        <li><a href="#resources">资源检索</a></li>
+        <li><a href="#workflow">使用流程</a></li>
+        <li><a href="#news">更新资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与合作</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>gm版本库：让服务端版本查找变得清晰有序</h1>
+        <p class="lead">gm版本库专注于整理与维护传奇游戏服务端版本、引擎源码与配套脚本，把散落在各处的资源按引擎类型、版本特性与适用场景归档，方便开发者在一次次版本迭代中快速定位所需内容。</p>
+        <div class="hero-badges">
+          <span class="badge">多引擎分类归档</span>
+          <span class="badge">版本说明完整</span>
+          <span class="badge">持续更新维护</span>
+          <span class="badge">脚本资源配套</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#resources">浏览版本资源</a>
+          <a class="btn btn-ghost" href="#workflow">了解使用流程</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="团队成员在屏幕前讨论gm版本库服务端版本的整理与调试方案" loading="lazy">
+        <figcaption>版本整理、脚本校对与部署验证，构成 gm版本库 的日常工作节奏。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Core Value</span>
+        <h2>为什么开发者会把 gm版本库 作为常用参考</h2>
+        <p>版本资源的价值不只在于数量，而在于是否可读、可查、可复现。gm版本库把这三件事当作核心标准，逐条落实到每个条目的整理方式中。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">01</div>
+          <h3>结构化的版本的分类</h3>
+          <p>按引擎类型、版本代际与功能定位分层归档，检索路径明确。gm版本库的每个条目都附有适用场景说明，避免在大量压缩包中反复试错。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">02</div>
+          <h3>可读的版本说明</h3>
+          <p>每条目录记录包含修改点、脚本组成与已知注意事项，减少部署阶段的盲区。说明文字以开发者视角撰写，读起来像一份简明的变更记录。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">03</div>
+          <h3>配套脚本与工具</h3>
+          <p>常见逻辑脚本、数据表结构与调试工具随版本一并整理，降低重复劳动。使用 gm版本库 的资源时，可以按模块取用而不是整包搬运。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">04</div>
+          <h3>持续的版本跟踪</h3>
+          <p>版本库按周更新目录，记录新增与修订内容，形成可回溯的时间线。使用者能清楚看到某个版本从发布到稳定的完整过程。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">05</div>
+          <h3>部署要点前置</h3>
+          <p>环境依赖、端口配置与常见报错被整理成短清单，放在条目说明顶部。第一次接触该引擎的开发者，也能较快完成一次本地运行。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">06</div>
+          <h3>规范的资源命名</h3>
+          <p>统一命名规则让版本号、引擎标识与更新日期一目了然。gm版本库强调命名一致性，方便团队内部共享与长期维护。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Resource Index</span>
+        <h2>版本资源检索</h2>
+        <p>输入关键词可实时过滤下方条目，也可使用标签按引擎与用途筛选。结果仅保留当前匹配项，清空输入即可恢复全部内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="mag" aria-hidden="true">🔍</span>
+          <label for="searchInput" class="skip">搜索版本资源</label>
+          <input id="searchInput" type="search" placeholder="搜索版本名称、引擎或功能，例如：三职业 / 引擎 / 脚本" autocomplete="off">
+        </div>
+        <div class="filter-tags" role="group" aria-label="按标签筛选">
+          <button class="tag-btn" type="button" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="tag-btn" type="button" data-tag="服务端" aria-pressed="false">服务端</button>
+          <button class="tag-btn" type="button" data-tag="脚本" aria-pressed="false">脚本</button>
+          <button class="tag-btn" type="button" data-tag="引擎" aria-pressed="false">引擎</button>
+          <button class="tag-btn" type="button" data-tag="工具" aria-pressed="false">工具</button>
+        </div>
+        <span class="result-hint" id="resultHint" aria-live="polite"></span>
+      </div>
+
+      <div class="res-grid" id="resGrid">
+        <article class="res-card" data-tags="服务端 引擎" data-name="三职业完整服务端版本 2026 修订">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" alt="三职业服务端版本在本地环境中的运行界面" loading="lazy">
+          </div>
+          <div class="res-body">
+            <h3>三职业完整服务端版本</h3>
+            <p class="res-meta">2026-11 修订 · 引擎类 · 结构完整</p>
+            <p class="res-desc">包含基础职业体系、地图与掉落配置，适合作为二次开发的起点，脚本分层清晰。</p>
+            <div class="res-actions">
+              <span class="chip">服务端</span>
+              <button class="like-btn" type="button" data-like>▲ <span class="like-count">128</span></button>
+              <button class="fav-btn" type="button" data-fav aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-card" data-tags="脚本 工具" data-name="战斗逻辑脚本合集">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=70" alt="战斗逻辑脚本源码在编辑器中排列显示" loading="lazy">
+          </div>
+          <div class="res-body">
+            <h3>战斗逻辑脚本合集</h3>
+            <p class="res-meta">2026-10 · 脚本类 · 模块化</p>
+            <p class="res-desc">技能判定、伤害计算与状态处理拆分为独立模块，便于按需引入与调试。</p>
+            <div class="res-actions">
+              <span class="chip">脚本</span>
+              <button class="like-btn" type="button" data-like>▲ <span class="like-count">96</span></button>
+              <button class="fav-btn" type="button" data-fav aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-card" data-tags="引擎 工具" data-name="引擎配置与启动辅助工具">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=600&q=70" alt="gm版本库引擎配置工具的界面展示" loading="lazy">
+          </div>
+          <div class="res-body">
+            <h3>引擎配置辅助工具</h3>
+            <p class="res-meta">2026-09 · 工具类 · 轻量</p>
+            <p class="res-desc">集中管理端口、路径与日志级别，减少手工修改配置文件带来的疏漏。</p>
+            <div class="res-actions">
+              <span class="chip">工具</span>
+              <button class="like-btn" type="button" data-like>▲ <span class="like-count">74</span></button>
+              <button class="fav-btn" type="button" data-fav aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-card" data-tags="服务端 脚本" data-name="经济系统版本目录">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=70" alt="经济系统数值与数据表的分析画面" loading="lazy">
+          </div>
+          <div class="res-body">
+            <h3>经济系统版本目录</h3>
+            <p class="res-meta">2026-08 · 服务端 · 数值向</p>
+            <p class="res-desc">货币产出与回收曲线、商城档位与交易规则集中说明，便于平衡性调整。</p>
+            <div class="res-actions">
+              <span class="chip">服务端</span>
+              <button class="like-btn" type="button" data-like>▲ <span class="like-count">61</span></button>
+              <button class="fav-btn" type="button" data-fav aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-card" data-tags="工具 引擎" data-name="日志分析脚本工具">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=70" alt="日志分析与数据可视化的屏幕界面" loading="lazy">
+          </div>
+          <div class="res-body">
+            <h3>日志分析脚本工具</h3>
+            <p class="res-meta">2026-08 · 工具类 · 排错向</p>
+            <p class="res-desc">聚合运行日志并高亮异常堆栈，帮助快速判断问题出现在脚本层还是引擎层。</p>
+            <div class="res-actions">
+              <span class="chip">工具</span>
+              <button class="like-btn" type="button" data-like>▲ <span class="like-count">53</span></button>
+              <button class="fav-btn" type="button" data-fav aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-card" data-tags="脚本 服务端" data-name="任务与成就脚本模板">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=70" alt="任务脚本模板在设计讨论中的示意场景" loading="lazy">
+          </div>
+          <div class="res-body">
+            <h3>任务与成就脚本模板</h3>
+            <p class="res-meta">2026-07 · 脚本类 · 模板</p>
+            <p class="res-desc">主线任务、日常任务与成就条件的通用结构，变量命名统一，接入成本较低。</p>
+            <div class="res-actions">
+              <span class="chip">脚本</span>
+              <button class="like-btn" type="button" data-like>▲ <span class="like-count">88</span></button>
+              <button class="fav-btn" type="button" data-fav aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Workflow</span>
+        <h2>从检索到落地，四个步骤完成版本使用</h2>
+        <p>gm版本库 希望把流程压缩到足够短，让开发者把时间花在真正重要的调试与设计上。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>明确需求</h3>
+          <p>先确认目标引擎与所需功能模块，避免下载内容与预期不一致。</p>
+        </div>
+        <div class="step">
+          <h3>检索筛选</h3>
+          <p>通过搜索与标签组合定位条目，阅读版本说明中的修改点与依赖。</p>
+        </div>
+        <div class="step">
+          <h3>本地验证</h3>
+          <p>按前置清单配置端口与路径，在本地环境跑通基础流程后再做扩展。</p>
+        </div>
+        <div class="step">
+          <h3>记录与迭代</h3>
+          <p>把改动与问题写入版本记录，为后续团队协作与稳定运行留出依据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Updates</span>
+        <h2>版本库更新资讯</h2>
+        <p>记录近期目录变动与技术要点，供关注 gm版本库 的开发者快速了解动态。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=70" alt="服务端版本目录更新后的整理工作场景" loading="lazy">
+          </div>
+          <div class="news-content">
+            <h3>服务端条目新增「环境依赖」字段</h3>
+            <p>本周起，gm版本库 的每个服务端条目都会在说明顶部标注运行所需的环境依赖与端口占用情况，减少首次部署时的排查时间。</p>
+            <span class="news-date">2026-12-18</span>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=600&q=70" alt="开发者在笔记本前校验脚本命名规范" loading="lazy">
+          </div>
+          <div class="news-content">
+            <h3>脚本命名规范更新，统一前缀写法</h3>
+            <p>针对历史条目中命名不一致的问题，版本库完成一轮批量整理，脚本前缀与变量命名统一为更低歧义的形式，便于跨项目引用。</p>
+            <span class="news-date">2026-12-05</span>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=70" alt="日志分析工具在屏幕上输出异常提示" loading="lazy">
+          </div>
+          <div class="news-content">
+            <h3>日志分析工具加入异常聚合视图</h3>
+            <p>新版工具可将重复出现的信息合并展示，并保留首次与末次出现时间，帮助区分脚本异常与引擎层面的运行问题。</p>
+            <span class="news-date">2026-11-21</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问题</h2>
+        <p>点击问题可展开或收起回答，内容围绕 gm版本库 的检索方式与资源使用注意事项。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">gm版本库 的资源适合哪些使用场景？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>主要面向服务端开发、脚本调试与功能模块验证。无论是个人的学习型环境，还是团队内部的版本对照，都可以按条目说明快速定位合适内容。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何更快找到需要的版本？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议先用标签缩小引擎与用途范围，再在搜索框输入具体功能名。两个条件会同时生效，结果数量与匹配关键词都会在右侧提示中显示。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">版本说明里的注意事项可以忽略吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不建议忽略。注意事项通常对应真实出现过的兼容性问题或配置陷阱，提前阅读能明显减少试错次数，也便于后续记录问题原因。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">收藏与点赞状态会保留吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>当前页面内的收藏与点赞状态即时生效并展示在按钮上，方便你在浏览过程中标记感兴趣条目。刷新页面后会恢复初始状态。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">版本更新频率是怎样的？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>目录通常按周整理，遇到结构性问题时会临时增补修订记录，并在更新资讯中说明改动范围与影响面。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>有版本需要收录或修正？</h2>
+          <p>欢迎提交条目建议、说明纠错或使用体验反馈，gm版本库 会逐条核对后更新目录。</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:hello@gmbanbenku.example">发送建议邮件</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>gm版本库</h3>
+        <p>面向开发者的服务端版本与脚本资源参考站，专注分类整理、说明可读与流程可复现，让版本查找不再依赖零散记忆。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">版本特色</a></li>
+          <li><a href="#resources">资源检索</a></li>
+          <li><a href="#workflow">使用流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容栏目</h3>
+        <ul>
+          <li><a href="#news">更新资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">联系与合作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>页面工具</h3>
+        <p>复制当前页面链接，方便分享给同事或记录到工作笔记中。</p>
+        <button class="copy-btn" type="button" id="copyLink">复制页面链接</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 gm版本库 · 服务端版本与脚本资源参考</span>
+      <span>整理日期：2026/12/24</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "gm版本库",
+  "url": "https://www.gmbanbenku.example/",
+  "description": "gm版本库提供传奇游戏服务端版本、引擎源码与配套脚本资源，涵盖版本检索、整理说明、部署要点与更新资讯。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "gm版本库",
+    "url": "https://www.gmbanbenku.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.gmbanbenku.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- 移动端导航折叠 ---- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---- 导航高亮 ---- */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  });
+  function updateNav(){
+    var pos = window.scrollY + 140, current = 0;
+    sections.forEach(function(sec,i){
+      if(sec && sec.offsetTop <= pos) current = i;
+    });
+    navLinks.forEach(function(a,i){
+      if(i === current) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateNav, {passive:true});
+  updateNav();
+
+  /* ---- Toast ---- */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- 搜索 + 标签筛选 ---- */
+  var searchInput = document.getElementById('searchInput');
+  var resultHint = document.getElementById('resultHint');
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.res-card'));
+  var grid = document.getElementById('resGrid');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var tags = (card.getAttribute('data-tags') || '');
+      var text = card.textContent.toLowerCase();
+      var matchQ = !q || name.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      var matchTag = activeTag === '全部' || tags.indexOf(activeTag) !== -1;
+      var ok = matchQ && matchTag;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var empty = grid.querySelector('.empty-state');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('p');
+        empty.className = 'empty-state';
+        empty.textContent = '没有匹配的版本条目，试试更换关键词或清除标签筛选。';
+        grid.appendChild(empty);
+      }
+    }else if(empty){
+      empty.remove();
+    }
+    resultHint.textContent = '当前显示 ' + shown + ' / ' + cards.length + ' 个条目';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      activeTag = btn.getAttribute('data-tag');
+      tagBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+  /* ---- 点赞 ---- */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      if(btn.classList.toggle('active')){
+        countEl.textContent = n + 1;
+      }else{
+        countEl.textContent = n - 1;
+      }
+    });
+  });
+
+  /* ---- 收藏 ---- */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '' : '收藏';
+      showToast(on ? '已收藏该版本条目' : '已取消收藏');
+    });
+  });
+
+  /* ---- FAQ 折叠 ---- */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---- 复制链接 ---- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('页面链接已复制'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }, fallback);
+    }else{
+      fallback();
+    }
+  });
+
+  /* ---- 回到顶部 ---- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
